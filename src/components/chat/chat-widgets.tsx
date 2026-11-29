@@ -159,7 +159,9 @@ export function ChatWidgets() {
       {/* ------------------------------------------------------------ */}
       {/* The corner: WhatsApp first, assistant above it.               */}
       {/* ------------------------------------------------------------ */}
-      <div className="pointer-events-none fixed bottom-4 right-3 z-[75] flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-5">
+      <div /* bottom offset clears the 60px mobile tab bar; from sm the bar is gone
+       and the corner drops back to its normal gutter. */
+      className="pointer-events-none fixed bottom-[4.75rem] right-3 z-[75] flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-5">
         <AnimatePresence>
           {open && (
             <motion.div

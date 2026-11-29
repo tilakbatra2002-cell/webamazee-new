@@ -210,3 +210,21 @@
 .mobile-disclosure.motion-reduce {
   transition: none;
 }
+
+/* ------------------------------------------------------------------ */
+/* Mobile bottom tab bar                                               */
+/* ------------------------------------------------------------------ */
+/* The bar is fixed to the bottom edge, so the document needs matching
+   padding or the footer's last row hides underneath it. One variable keeps
+   the math in a single place. */
+:root {
+  --mobile-tabbar-h: 0px;
+}
+@media (max-width: 1279px) {
+  :root {
+    --mobile-tabbar-h: 60px;
+  }
+}
+body {
+  padding-bottom: calc(var(--mobile-tabbar-h) + env(safe-area-inset-bottom));
+}
