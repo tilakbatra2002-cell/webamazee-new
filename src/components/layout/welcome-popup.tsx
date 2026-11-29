@@ -225,20 +225,20 @@ export function WelcomePopup() {
     : { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const };
 
   const inputBase =
-    "w-full rounded-xl border bg-white px-3.5 py-2.5 text-[13.5px] text-ink outline-none transition-all placeholder:text-slate-400";
+    "w-full rounded-xl border bg-white px-3 py-2 text-[13.5px] text-ink outline-none transition-all placeholder:text-slate-400 sm:px-3.5 sm:py-2.5";
   const inputIdle = "border-line focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10";
   const inputError = "border-rose-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10";
   const fieldClass = (key: keyof typeof EMPTY_FORM) =>
     `${inputBase} ${errors[key] ? inputError : inputIdle}`;
 
   const submitting = status === "submitting";
-  const labelCls = "mb-1.5 block text-[12.5px] font-medium text-slate-600";
+  const labelCls = "mb-1 block text-[12.5px] font-medium text-slate-600 sm:mb-1.5";
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[95] flex items-end justify-center sm:items-center sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -255,11 +255,13 @@ export function WelcomePopup() {
             aria-modal="true"
             aria-labelledby="popup-enquiry-title"
             tabIndex={-1}
-            initial={{ opacity: 0, scale: 0.96, y: reduceMotion ? 0 : 18 }}
+            /* Phones get a sheet rise from the bottom edge; wider screens keep
+               the card's small scale-in, which suits a centred dialog. */
+            initial={{ opacity: 0, scale: 1, y: reduceMotion ? 0 : 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: reduceMotion ? 0 : 10 }}
+            exit={{ opacity: 0, scale: 1, y: reduceMotion ? 0 : 24 }}
             transition={entrance}
-            className="relative w-full max-w-[940px] overflow-hidden rounded-3xl bg-white shadow-[0_40px_110px_-30px_rgba(15,109,255,0.38),0_14px_44px_-14px_rgba(17,24,39,0.20)] ring-1 ring-slate-200/70 outline-none"
+            className="relative w-full max-w-[940px] overflow-hidden rounded-t-[26px] bg-white shadow-[0_-20px_60px_-30px_rgba(11,21,40,0.45)] outline-none ring-1 ring-slate-200/70 sm:rounded-3xl sm:shadow-[0_40px_110px_-30px_rgba(15,109,255,0.38),0_14px_44px_-14px_rgba(17,24,39,0.20)]"
           >
             <button
               type="button"
@@ -270,12 +272,16 @@ export function WelcomePopup() {
               <X className="h-4 w-4" aria-hidden />
             </button>
 
-            <div className="max-h-[92dvh] overflow-y-auto overflow-x-hidden">
+            <div className="max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain">
               <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)]">
                 {/* -------------------------------------------------- */}
                 {/* Navy panel: one promise, one set of promises.      */}
                 {/* -------------------------------------------------- */}
-                <div className="relative flex flex-col justify-between overflow-hidden bg-[#0b1528] px-6 py-7 sm:px-8 sm:py-8">
+                {/* On phones this is a compact header band: logo, promise, and two
+                    direct routes. The supporting copy and the three assurances are
+                    desktop-only, because together they pushed the form two screens
+                    down. */}
+                <div className="relative flex flex-col justify-between overflow-hidden bg-[#0b1528] px-5 pb-4 pt-5 sm:px-8 sm:py-8 lg:px-8">
                   <div
                     aria-hidden
                     className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-brand-600/20 blur-3xl"
@@ -287,23 +293,23 @@ export function WelcomePopup() {
                       width={532}
                       height={137}
                       priority
-                      className="h-9 w-auto sm:h-10"
+                      className="h-7 w-auto sm:h-9 lg:h-10"
                     />
 
                     <h2
                       id="popup-enquiry-title"
-                      className="mt-6 font-display text-[1.55rem] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-[1.85rem]"
+                      className="mt-3 font-display text-[1.28rem] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:mt-6 sm:text-[1.6rem] sm:leading-[1.12] sm:tracking-[-0.03em] lg:text-[1.85rem]"
                     >
                       Let&apos;s grow your business together
                     </h2>
 
-                    <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-slate-300">
+                    <p className="mt-2 hidden max-w-sm text-[13.5px] leading-relaxed text-slate-300 sm:mt-3 sm:block">
                       Looking for a better website, stronger SEO or smarter digital
                       marketing? Tell us what you need and we will come back with a
                       straight answer.
                     </p>
 
-                    <ul className="mt-6 space-y-2.5">
+                    <ul className="mt-6 hidden space-y-2.5 sm:block">
                       {WHAT_YOU_GET.map((item) => (
                         <li
                           key={item}
@@ -319,11 +325,11 @@ export function WelcomePopup() {
                   </div>
 
                   {/* Direct routes, so the popup is useful even if the form is not wanted. */}
-                  <div className="relative mt-7 border-t border-white/10 pt-5">
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-300">
+                  <div className="relative mt-3.5 border-t border-white/10 pt-3 sm:mt-7 sm:pt-5">
+                    <p className="hidden text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-300 sm:block">
                       Prefer to talk now
                     </p>
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:mt-2.5 sm:gap-y-2">
                       <a
                         href={whatsappHref("Hi Webamazee, I would like to talk about my website.")}
                         target="_blank"
@@ -341,7 +347,7 @@ export function WelcomePopup() {
                         {CONTACT_EMAIL}
                       </a>
                     </div>
-                    <p className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-500">
+                    <p className="mt-3 hidden items-center gap-1.5 text-[11px] text-slate-500 sm:flex">
                       <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
                       We never share your details.
                     </p>
@@ -351,11 +357,11 @@ export function WelcomePopup() {
                 {/* -------------------------------------------------- */}
                 {/* Form                                              */}
                 {/* -------------------------------------------------- */}
-                <div className="px-5 py-7 sm:px-8 sm:py-8">
-                  <h3 className="font-display text-[15px] font-bold text-ink">
+                <div className="px-5 pb-6 pt-4 sm:px-8 sm:py-8">
+                  <h3 className="font-display text-[14px] font-bold text-ink sm:text-[15px]">
                     Tell us what you need
                   </h3>
-                  <p className="mt-1 text-[12px] text-slate-500">
+                  <p className="mt-0.5 hidden text-[12px] text-slate-500 sm:mt-1 sm:block">
                     Takes about a minute. Every field marked * is required.
                   </p>
 
@@ -382,7 +388,7 @@ export function WelcomePopup() {
                       </a>
                     </div>
                   ) : (
-                    <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-5">
+                    <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-3.5 sm:mt-5">
                       {/* Honeypot */}
                       <input
                         name="websiteConfirm"
@@ -393,7 +399,7 @@ export function WelcomePopup() {
                         className="absolute -left-[9999px] h-px w-px opacity-0"
                       />
 
-                      <div className="grid gap-3.5 sm:grid-cols-2">
+                      <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3.5">
                         <div>
                           <label htmlFor="pf-fullName" className={labelCls}>
                             Full Name <span className="text-brand-700">*</span>
@@ -512,7 +518,7 @@ export function WelcomePopup() {
                           <textarea
                             id="pf-projectDetails"
                             name="projectDetails"
-                            rows={3}
+                            rows={2}
                             value={values.projectDetails}
                             onChange={setField("projectDetails")}
                             disabled={submitting}
@@ -548,7 +554,7 @@ export function WelcomePopup() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0f6dff] text-[14px] font-semibold text-white transition-colors hover:bg-[#0b57d0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+                        className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0f6dff] text-[14px] font-semibold text-white transition-colors hover:bg-[#0b57d0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:mt-4 sm:h-12"
                       >
                         {submitting ? (
                           <>
