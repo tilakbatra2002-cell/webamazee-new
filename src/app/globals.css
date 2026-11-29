@@ -186,3 +186,27 @@
 .text-gradient {
   color: #0b57d0;
 }
+
+/* ------------------------------------------------------------------ */
+/* Mobile navigation disclosure                                        */
+/* ------------------------------------------------------------------ */
+/* Animating framer-motion's `height: auto` on a nested list fought with
+   React's re-renders: the pane reported aria-expanded="true" while holding
+   height 0. A CSS grid-row transition is deterministic, needs no JS measuring,
+   and collapses cleanly for screen readers via the inert attribute. */
+.mobile-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+.mobile-disclosure.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.mobile-disclosure.motion-reduce {
+  transition: none;
+}
