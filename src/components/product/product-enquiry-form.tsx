@@ -33,8 +33,8 @@ export function ProductEnquiryForm({
 }: {
   /** e.g. "Logistics CRM" or "Academy CRM" — auto-populated, not user-editable. */
   productName: string;
-  /** "Try for Free" or "Book a Demo" — captured so the team knows the intent. */
-  requestType: "Try for Free" | "Book a Demo";
+  /** "Request Access" | "Try for Free" | "Book a Demo" — captured so the team knows the intent. */
+  requestType: "Request Access" | "Try for Free" | "Book a Demo";
   onSuccess?: () => void;
 }) {
   const [sent, setSent] = useState(false);

@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, Phone, Mail, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Phone, Mail, CheckCircle2 } from "lucide-react";
 import { VERIFIED_CONTACT, WHY_CHOOSE_PILLARS } from "./newhome-data";
 import { triggerConsultationForm } from "./enquiry-event";
 
@@ -77,6 +78,47 @@ export function NewHomeWhy() {
                 Request a Free Consultation
                 <ArrowRight className="h-4 w-4" />
               </button>
+            </div>
+
+            {/* Business software for logistics & academies */}
+            <div className="mt-6 rounded-2xl border border-slate-200/90 bg-[#f8fafc] p-6">
+              <p className="font-display text-base font-bold text-[#0b1528]">
+                Run your operations with Webamazee products
+              </p>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">
+                Beyond websites and marketing, we build industry-focused business
+                software — including{" "}
+                <Link
+                  href="/products/logistics-crm"
+                  className="font-semibold text-[#0f6dff] hover:underline"
+                >
+                  Logistics CRM software for transport companies
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/products/academy-crm"
+                  className="font-semibold text-[#0f6dff] hover:underline"
+                >
+                  Academy CRM for coaching institutes
+                </Link>
+                .
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <Link
+                  href="/products/logistics-crm"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0f6dff] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#0b57d0]"
+                >
+                  Explore Logistics CRM
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/products"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-[13px] font-semibold text-[#0b1528] transition-colors hover:border-[#0f6dff] hover:text-[#0f6dff]"
+                >
+                  All Products
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
 

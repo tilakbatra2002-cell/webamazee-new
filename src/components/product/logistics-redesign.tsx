@@ -15,6 +15,7 @@ import { trackEvent } from "@/lib/analytics";
 import { ServiceIcon } from "@/components/services/service-icon";
 import { ProductEnquiryModal } from "@/components/product/product-enquiry-modal";
 import { LogisticsPreview } from "@/components/product/product-previews";
+import { LOGISTICS_FAQS } from "@/lib/logistics-faqs";
 import type { Product } from "@/lib/products";
 
 type ModuleCategory = "all" | "commercial" | "dispatch" | "finance";
@@ -94,6 +95,86 @@ const MULTI_TENANT_POINTS = [
   },
 ];
 
+/**
+ * "What is Logistics CRM software?" explainer blocks.
+ * Every capability mentioned maps to a real module in `product.capabilities`
+ * (see src/lib/products.ts) — no invented functionality.
+ */
+const WHAT_IS_BLOCKS = [
+  {
+    title: "CRM for Transport Companies",
+    body: "A transport business CRM connects the commercial side of the business — leads, customers and quotations — with the operational side of orders, shipments and fleet. Instead of running sales in one tool and dispatch in spreadsheets, your team works from one shared record, so a quote that becomes an order stays connected to the shipment, invoice and payment that follow.",
+  },
+  {
+    title: "Customer and Lead Management",
+    body: "The Leads, Customers, Communications and Tasks modules keep every enquiry, customer record and follow-up in one place. Sales can track new business from first enquiry through quotation, while managers see the full customer history without chasing updates across files.",
+  },
+  {
+    title: "Shipment and Order Management",
+    body: "Orders, Shipments, Tracking and Routes modules follow each job from confirmation to delivery. Operations teams handle shipment management — pickups, routes and delivery status — from the same workspace as the customer record, and drivers can view assigned shipments and update delivery status.",
+  },
+  {
+    title: "CRM for Freight Forwarders",
+    body: "Freight forwarders live on quotations, orders and shipment records. Logistics CRM software gives forwarders a single place to create quotes, confirm orders, manage shipments and documents, and raise invoices — with payments and expenses tracked alongside, so every forwarded job stays visible from quote to collection.",
+  },
+  {
+    title: "Logistics Management and Reporting",
+    body: "The Dashboard and Reports modules bring orders, shipments, fleet and revenue into one view, with Invoices, Payments, Expenses and Documents kept in the same platform. Managers can review performance across operations, sales and finance without pulling numbers from multiple tools.",
+  },
+];
+
+/**
+ * Typical-focus comparison between a traditional CRM, a TMS and a
+ * logistics CRM. Wording is deliberately generic ("typically") — actual
+ * capabilities vary by vendor, and no competitor is named or rated.
+ */
+const COMPARISON_ROWS: { capability: string; traditional: string; tms: string; logistics: string }[] = [
+  {
+    capability: "Customer and lead management",
+    traditional: "Yes — core strength",
+    tms: "Limited — usually customer details only",
+    logistics: "Yes — Leads, Customers and Communications",
+  },
+  {
+    capability: "Quotations",
+    traditional: "Yes",
+    tms: "Typically no",
+    logistics: "Yes — Quotes module",
+  },
+  {
+    capability: "Order management",
+    traditional: "Limited",
+    tms: "Yes",
+    logistics: "Yes — Orders module",
+  },
+  {
+    capability: "Shipment and route tracking",
+    traditional: "Typically no",
+    tms: "Yes — core strength",
+    logistics: "Yes — Shipments, Tracking and Routes",
+  },
+  {
+    capability: "Fleet, driver and vehicle management",
+    traditional: "Typically no",
+    tms: "Yes",
+    logistics: "Yes — Fleet, Drivers and Vehicles",
+  },
+  {
+    capability: "Invoicing and payment tracking",
+    traditional: "Limited",
+    tms: "Limited",
+    logistics: "Yes — Invoices, Payments and Expenses",
+  },
+  {
+    capability: "One workflow from lead to payment",
+    traditional: "Typically no",
+    tms: "Typically no",
+    logistics: "Yes — 8-step connected workflow",
+  },
+];
+
+
+
 function LogisticsCtaGroup({
   productName,
   primaryLabel,
@@ -105,9 +186,9 @@ function LogisticsCtaGroup({
   secondaryLabel: string;
   variant?: "light" | "dark";
 }) {
-  const [modal, setModal] = useState<"Try for Free" | "Book a Demo" | null>(null);
+  const [modal, setModal] = useState<"Request Access" | "Book a Demo" | null>(null);
 
-  function open(type: "Try for Free" | "Book a Demo") {
+  function open(type: "Request Access" | "Book a Demo") {
     setModal(type);
     trackEvent("product_enquiry_opened", { product: productName, requestType: type });
   }
@@ -122,7 +203,7 @@ function LogisticsCtaGroup({
   return (
     <>
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={() => open("Try for Free")} className={primaryCls}>
+        <button type="button" onClick={() => open("Request Access")} className={primaryCls}>
           {primaryLabel}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </button>
@@ -136,7 +217,7 @@ function LogisticsCtaGroup({
         open={modal !== null}
         onClose={() => setModal(null)}
         productName={productName}
-        requestType={modal ?? "Try for Free"}
+        requestType={modal ?? "Request Access"}
       />
     </>
   );
@@ -222,6 +303,18 @@ export function LogisticsRedesign({ product }: { product: Product }) {
                   <a href="#features" className="hover:text-[#0f6dff]">
                     Explore all {product.capabilities.length} modules
                   </a>
+                  <span aria-hidden="true" className="text-slate-300">/</span>
+                  <a href="#what-is" className="hover:text-[#0f6dff]">
+                    What is Logistics CRM?
+                  </a>
+                  <span aria-hidden="true" className="text-slate-300">/</span>
+                  <a href="#comparison" className="hover:text-[#0f6dff]">
+                    Compare CRM options
+                  </a>
+                  <span aria-hidden="true" className="text-slate-300">/</span>
+                  <a href="#faq" className="hover:text-[#0f6dff]">
+                    FAQs
+                  </a>
                 </p>
               </div>
 
@@ -269,7 +362,7 @@ export function LogisticsRedesign({ product }: { product: Product }) {
                     <div
                       className="rounded-xl border border-slate-200 bg-white p-4"
                       role="region"
-                      aria-label="Illustrative Logistics CRM shipment dispatch queue with demo data"
+                      aria-label="Illustrative Logistics CRM software shipment dispatch queue with demo data"
                     >
                       <div className="mb-3 flex items-center justify-between">
                         <p className="text-xs font-semibold text-slate-500">Shipments &amp; Route Queue</p>
@@ -303,7 +396,7 @@ export function LogisticsRedesign({ product }: { product: Product }) {
                     <div
                       className="rounded-xl border border-slate-200 bg-white p-4"
                       role="region"
-                      aria-label="Illustrative Logistics CRM fleet and team overview with demo data"
+                      aria-label="Illustrative Logistics CRM software fleet and team overview with demo data"
                     >
                       <div className="mb-3 flex items-center justify-between">
                         <p className="text-xs font-semibold text-slate-500">Fleet &amp; Workspace Roles</p>
@@ -362,6 +455,43 @@ export function LogisticsRedesign({ product }: { product: Product }) {
           </div>
         </section>
 
+        {/* 1B. WHAT IS LOGISTICS CRM SOFTWARE? */}
+        <section id="what-is" className="scroll-mt-24 bg-white py-10">
+          <div className={CONTAINER}>
+            <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-12">
+              <div>
+                <p className={EYEBROW}>Overview</p>
+                <h2 className={`${HEADING} mt-2 max-w-xl`}>
+                  Logistics CRM Software, Explained for Transport Businesses
+                </h2>
+              </div>
+              <p className="max-w-2xl text-[15px] leading-relaxed text-slate-600 lg:justify-self-end">
+                Logistics CRM software is a CRM for logistics that joins customer
+                relationship management with daily operations. {product.name} brings
+                leads, customers, quotations, orders, shipments, fleet, invoices and
+                payments into one platform — explore all{" "}
+                <Link href="/products" className="font-semibold text-[#0f6dff] hover:underline">
+                  Webamazee products
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="mt-7 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {WHAT_IS_BLOCKS.map((block) => (
+                <div key={block.title} className="border-t border-slate-200 py-4">
+                  <h3 className="font-display text-[16px] font-bold text-[#0b1528]">
+                    {block.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+                    {block.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 2. THE PROBLEM */}
         <section id="challenges" className="scroll-mt-24 bg-white py-10">
           <div className={CONTAINER}>
@@ -369,7 +499,7 @@ export function LogisticsRedesign({ product }: { product: Product }) {
               <div>
                 <p className={EYEBROW}>The Problem</p>
                 <h2 className={`${HEADING} mt-2 max-w-xl`}>
-                  Real Operational Challenges, Solved
+                  Why Transport Companies Need a Logistics CRM
                 </h2>
               </div>
               <p className="max-w-2xl text-[15px] leading-relaxed text-slate-600 lg:justify-self-end">
@@ -427,7 +557,7 @@ export function LogisticsRedesign({ product }: { product: Product }) {
               <div>
                 <p className={EYEBROW}>The Solution</p>
                 <h2 className={`${HEADING} mt-2`}>
-                  One Platform. Every Step of the Workflow.
+                  Logistics Management CRM: From Lead to Payment in One Workflow
                 </h2>
               </div>
               <p className="max-w-xl text-[15px] leading-relaxed text-slate-600 lg:justify-self-end">
@@ -527,7 +657,7 @@ export function LogisticsRedesign({ product }: { product: Product }) {
               <div>
                 <p className={EYEBROW}>Features</p>
                 <h2 className={`${HEADING} mt-2 max-w-xl`}>
-                  Everything You Need to Run {product.industry}
+                  Logistics CRM Features for Transport and Freight Businesses
                 </h2>
                 <p className="mt-2.5 max-w-xl text-[15px] leading-relaxed text-slate-600">
                   A complete set of modules built around how {product.industry.toLowerCase()} businesses actually operate.
@@ -594,7 +724,7 @@ export function LogisticsRedesign({ product }: { product: Product }) {
             <div>
               <p className={EYEBROW}>Team Management</p>
               <h2 className={`${HEADING} mt-2`}>
-                Role-Based Access for Every Team Member
+                Role-Based Access in Your Logistics CRM Software
               </h2>
               <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
                 Different users get different permissions, so each person sees exactly what they need.
@@ -704,6 +834,105 @@ export function LogisticsRedesign({ product }: { product: Product }) {
           </div>
         </section>
 
+        {/* 6B. LOGISTICS CRM VS TRADITIONAL CRM VS TMS */}
+        <section id="comparison" className="scroll-mt-24 bg-[#f7f9fc] py-10">
+          <div className={CONTAINER}>
+            <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-12">
+              <div>
+                <p className={EYEBROW}>Comparison</p>
+                <h2 className={`${HEADING} mt-2 max-w-xl`}>
+                  Logistics CRM vs Traditional CRM vs TMS
+                </h2>
+              </div>
+              <p className="max-w-2xl text-[15px] leading-relaxed text-slate-600 lg:justify-self-end">
+                A traditional CRM is built around the sales pipeline, while a TMS
+                focuses on moving freight. Logistics CRM software combines customer
+                management with shipment, fleet and finance operations — here is how
+                the three categories typically compare.
+              </p>
+            </div>
+
+            <div className="mt-7 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full min-w-[720px] text-left text-[13.5px] leading-relaxed">
+                <caption className="sr-only">
+                  Comparison of a traditional CRM, a transportation management system
+                  (TMS) and Logistics CRM software by Webamazee
+                </caption>
+                <thead>
+                  <tr className="border-b border-slate-200 bg-[#f7f9fc]">
+                    <th scope="col" className="px-5 py-3.5 font-display text-[14px] font-bold text-[#0b1528]">
+                      Capability
+                    </th>
+                    <th scope="col" className="px-5 py-3.5 font-display text-[14px] font-bold text-[#0b1528]">
+                      Traditional CRM
+                    </th>
+                    <th scope="col" className="px-5 py-3.5 font-display text-[14px] font-bold text-[#0b1528]">
+                      TMS
+                    </th>
+                    <th scope="col" className="px-5 py-3.5 font-display text-[14px] font-bold text-[#0f6dff]">
+                      Logistics CRM (Webamazee)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.capability}>
+                      <th scope="row" className="px-5 py-3.5 font-semibold text-[#0b1528]">
+                        {row.capability}
+                      </th>
+                      <td className="px-5 py-3.5 text-slate-600">{row.traditional}</td>
+                      <td className="px-5 py-3.5 text-slate-600">{row.tms}</td>
+                      <td className="px-5 py-3.5 font-medium text-[#0b1528]">{row.logistics}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-[12.5px] leading-relaxed text-slate-500">
+              Comparison reflects the typical focus of each software category;
+              capabilities vary by vendor. Logistics CRM column describes the modules
+              included in {product.name} by Webamazee.
+            </p>
+          </div>
+        </section>
+
+        {/* 6C. LOGISTICS CRM FAQS */}
+        <section id="faq" className="scroll-mt-24 bg-white py-10">
+          <div className={`${CONTAINER} grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12`}>
+            <div>
+              <p className={EYEBROW}>FAQs</p>
+              <h2 className={`${HEADING} mt-2`}>
+                Logistics CRM FAQs
+              </h2>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
+                Answers about what logistics CRM software does, how it compares to a
+                traditional CRM and a TMS, and how to get started with {product.name}.
+              </p>
+              <p className="mt-4 max-w-md text-[14px] leading-relaxed text-slate-600">
+                Still have questions?{" "}
+                <Link href="/contact" className="font-semibold text-[#0f6dff] hover:underline">
+                  Contact the Webamazee team
+                </Link>{" "}
+                or use the Request Access and Book a Demo buttons to send a product
+                enquiry.
+              </p>
+            </div>
+
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
+              {LOGISTICS_FAQS.map((faq) => (
+                <div key={faq.q} className="py-4">
+                  <h3 className="font-display text-[15.5px] font-bold text-[#0b1528]">
+                    {faq.q}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 7. FINAL CTA */}
         <section className="bg-[#f7f9fc] py-10">
           <div className={CONTAINER}>
@@ -713,7 +942,7 @@ export function LogisticsRedesign({ product }: { product: Product }) {
                   {product.eyebrow}
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-                  Ready to simplify your logistics operations?
+                  Ready to See Logistics CRM in Action?
                 </h2>
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-300">
                   {product.supportingCopy}

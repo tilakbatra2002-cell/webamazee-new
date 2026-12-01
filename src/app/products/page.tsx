@@ -53,7 +53,7 @@ function ProductShowcase({ product, index }: { product: Product; index: number }
         <ul className="mt-6 grid gap-x-5 gap-y-3 sm:grid-cols-2">
           {product.cardFeatures.map((feature) => <li key={feature} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-slate-700"><Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[#0f6dff]" />{feature}</li>)}
         </ul>
-        <div className="mt-7 flex flex-wrap gap-3"><Link href={product.path} className={primary}>Explore {product.shortName} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link><TryButton productName={product.name} /></div>
+        <div className="mt-7 flex flex-wrap gap-3"><Link href={product.path} className={primary}>Explore {product.shortName} <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link><TryButton productName={product.name} ctaLabel={product.primaryCta} /></div>
       </div>
       <div className={index % 2 ? "lg:order-1" : ""}><ProductVisual product={product} compact /></div>
     </article>
@@ -80,7 +80,7 @@ export default function ProductsPage() {
       <div id="main-content" className="overflow-x-clip">
         <section className="border-b border-slate-200 bg-[#f4f8ff] py-10">
           <div className={`${container} grid items-center gap-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12`}>
-            <div><p className={eyebrow}>Webamazee Products</p><h1 className="mt-4 max-w-[620px] font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[3.3rem] xl:text-[4rem]">Business Software Built Around Your Workflow</h1><p className="mt-5 max-w-xl text-[16px] leading-[1.7] text-slate-600 sm:text-lg">Industry-focused business software for logistics companies and academies, designed to bring the details of daily operations together in one place.</p><div className="mt-7 flex flex-wrap gap-3"><a href="#featured-products" className={primary}>Explore Products <ArrowRight aria-hidden="true" className="h-4 w-4" /></a><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={secondary}>Book a Demo <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a></div></div>
+            <div><p className={eyebrow}>Webamazee Products</p><h1 className="mt-4 max-w-[620px] font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[3.3rem] xl:text-[4rem]">Business Software Built Around Your Workflow</h1><p className="mt-5 max-w-xl text-[16px] leading-[1.7] text-slate-600 sm:text-lg">Industry-focused business software for logistics companies and academies, designed to bring the details of daily operations together in one place. Transport businesses can explore <Link href="/products/logistics-crm" className="font-semibold text-[#0f6dff] hover:underline">Logistics CRM software</Link> for customers, shipments and fleet, while coaching institutes can explore <Link href="/products/academy-crm" className="font-semibold text-[#0f6dff] hover:underline">Academy CRM</Link> for students, admissions and fees.</p><div className="mt-7 flex flex-wrap gap-3"><a href="#featured-products" className={primary}>Explore Products <ArrowRight aria-hidden="true" className="h-4 w-4" /></a><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={secondary}>Book a Demo <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></a></div></div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{products.map((product) => <ProductVisual key={product.slug} product={product} compact />)}</div>
           </div>
         </section>

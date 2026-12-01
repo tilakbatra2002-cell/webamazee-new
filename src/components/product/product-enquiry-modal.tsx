@@ -14,7 +14,7 @@ export function ProductEnquiryModal({
   open: boolean;
   onClose: () => void;
   productName: string;
-  requestType: "Try for Free" | "Book a Demo";
+  requestType: "Request Access" | "Try for Free" | "Book a Demo";
 }) {
   const focusRef = useRef<HTMLDivElement>(null);
 

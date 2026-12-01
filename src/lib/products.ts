@@ -39,7 +39,8 @@ export type Product = {
   positioning: string;
   /** Longer product description used on cards and detail hero. */
   description: string;
-  primaryCta: string;
+  /** Honest next-step CTA label (no fake trials). */
+  primaryCta: "Request Access" | "Try for Free";
   secondaryCta: string;
   /** Badge shown on the product card + hero (e.g. "LIVE"). */
   badge: string;
@@ -66,25 +67,19 @@ export const products: Product[] = [
     shortName: "Logistics CRM",
     industry: "Logistics & Transport",
     tagline: "Logistics CRM for Smarter Operations",
-    metaTitle: "Logistics CRM Software for Transport & Logistics Businesses",
+    metaTitle: "Logistics CRM Software for Transport Companies | Webamazee",
     metaDescription:
-      "Logistics CRM by Webamazee: a logistics management software for transport businesses to manage customers, quotations, orders, shipments, fleet, invoices and payments from one platform.",
-    metaKeywords: [
-      "logistics CRM",
-      "logistics management software",
-      "transport CRM",
-      "logistics operations software",
-    ],
+      "Logistics CRM software for transport companies: manage leads, shipments, fleet, invoices and payments in one logistics management CRM platform by Webamazee.",
     icon: "Truck",
     eyebrow: "LIVE PRODUCT",
-    heading: "Logistics CRM for Smarter Operations",
+    heading: "Logistics CRM Software for Transport Companies",
     supportingCopy:
-      "Manage your logistics business from leads and customers to shipments, fleet, invoices and payments — all from one centralized platform.",
+      "Built for transport companies: manage leads, customers, quotations, orders, shipments, fleet, invoices and payments — your complete CRM for logistics in one centralized platform.",
     positioning:
       "A complete CRM and operations platform for logistics and transport businesses.",
     description:
       "Manage customers, quotations, orders, shipments, drivers, vehicles, fleet, invoices, payments and logistics operations from one centralized platform.",
-    primaryCta: "Try for Free",
+    primaryCta: "Request Access",
     secondaryCta: "Book a Demo",
     badge: "LIVE",
     status: "LIVE",
