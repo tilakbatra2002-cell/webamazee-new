@@ -241,39 +241,39 @@ function HireUsForm() {
           />
           {errors.phone && <p className={errorCls}>{errors.phone.message}</p>}
         </div>
-      </div>
 
-      <SelectField
-        id="wwu-hire-service"
-        label="Service Required"
-        placeholder="Select a service"
-        options={SERVICE_OPTIONS}
-        register={register("serviceRequired")}
-        error={errors.serviceRequired?.message}
-      />
-
-      <SelectField
-        id="wwu-hire-budget"
-        label="Project Budget"
-        placeholder="Select a range"
-        options={BUDGET_OPTIONS}
-        register={register("projectBudget")}
-        error={errors.projectBudget?.message}
-        optional
-      />
-
-      <div>
-        <label htmlFor="wwu-hire-details" className={labelCls}>
-          Project Details <span className="text-rose-500">*</span>
-        </label>
-        <textarea
-          id="wwu-hire-details"
-          {...register("projectDetails")}
-          placeholder="What are you building, and what does success look like?"
-          rows={4}
-          className={`${inputCls} resize-none`}
+        <SelectField
+          id="wwu-hire-service"
+          label="Service Required"
+          placeholder="Select a service"
+          options={SERVICE_OPTIONS}
+          register={register("serviceRequired")}
+          error={errors.serviceRequired?.message}
         />
-        {errors.projectDetails && <p className={errorCls}>{errors.projectDetails.message}</p>}
+
+        <SelectField
+          id="wwu-hire-budget"
+          label="Project Budget"
+          placeholder="Select a range"
+          options={BUDGET_OPTIONS}
+          register={register("projectBudget")}
+          error={errors.projectBudget?.message}
+          optional
+        />
+
+        <div className="sm:col-span-2">
+          <label htmlFor="wwu-hire-details" className={labelCls}>
+            Project Details <span className="text-rose-500">*</span>
+          </label>
+          <textarea
+            id="wwu-hire-details"
+            {...register("projectDetails")}
+            placeholder="What are you building, and what does success look like?"
+            rows={3}
+            className={`${inputCls} resize-none`}
+          />
+          {errors.projectDetails && <p className={errorCls}>{errors.projectDetails.message}</p>}
+        </div>
       </div>
 
       {submitError && (
@@ -418,43 +418,43 @@ function PartnershipForm() {
           />
           {errors.phone && <p className={errorCls}>{errors.phone.message}</p>}
         </div>
-      </div>
 
-      <SelectField
-        id="wwu-part-type"
-        label="Partnership Type"
-        placeholder="Select a partnership type"
-        options={PARTNERSHIP_OPTIONS}
-        register={register("partnershipType")}
-        error={errors.partnershipType?.message}
-      />
-
-      <div>
-        <label htmlFor="wwu-part-url" className={labelCls}>
-          Website / LinkedIn URL <span className={optionalCls}>(optional)</span>
-        </label>
-        <input
-          id="wwu-part-url"
-          type="url"
-          {...register("websiteUrl")}
-          placeholder="https://yourcompany.com"
-          className={inputCls}
+        <SelectField
+          id="wwu-part-type"
+          label="Partnership Type"
+          placeholder="Select a partnership type"
+          options={PARTNERSHIP_OPTIONS}
+          register={register("partnershipType")}
+          error={errors.partnershipType?.message}
         />
-        {errors.websiteUrl && <p className={errorCls}>{errors.websiteUrl.message}</p>}
-      </div>
 
-      <div>
-        <label htmlFor="wwu-part-proposal" className={labelCls}>
-          Tell Us About Your Partnership Proposal <span className="text-rose-500">*</span>
-        </label>
-        <textarea
-          id="wwu-part-proposal"
-          {...register("proposal")}
-          placeholder="What kind of collaboration do you have in mind?"
-          rows={4}
-          className={`${inputCls} resize-none`}
-        />
-        {errors.proposal && <p className={errorCls}>{errors.proposal.message}</p>}
+        <div>
+          <label htmlFor="wwu-part-url" className={labelCls}>
+            Website / LinkedIn URL <span className={optionalCls}>(optional)</span>
+          </label>
+          <input
+            id="wwu-part-url"
+            type="url"
+            {...register("websiteUrl")}
+            placeholder="https://yourcompany.com"
+            className={inputCls}
+          />
+          {errors.websiteUrl && <p className={errorCls}>{errors.websiteUrl.message}</p>}
+        </div>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="wwu-part-proposal" className={labelCls}>
+            Tell Us About Your Partnership Proposal <span className="text-rose-500">*</span>
+          </label>
+          <textarea
+            id="wwu-part-proposal"
+            {...register("proposal")}
+            placeholder="What kind of collaboration do you have in mind?"
+            rows={3}
+            className={`${inputCls} resize-none`}
+          />
+          {errors.proposal && <p className={errorCls}>{errors.proposal.message}</p>}
+        </div>
       </div>
 
       {submitError && (
@@ -521,7 +521,9 @@ export function WorkWithUs() {
   return (
     <>
       {/* Floating right-edge tab — stacked below the existing Free SEO Audit
-          edge trigger so the two fixed controls never overlap. */}
+          edge trigger so the two fixed controls never overlap. Label is
+          collapsed by default on desktop and reveals on hover (same pattern
+          as the Free SEO Audit tab); always visible on mobile/touch. */}
       <button
         ref={triggerRef}
         type="button"
@@ -529,14 +531,16 @@ export function WorkWithUs() {
         aria-label="Work With Us — open the enquiry popup"
         aria-haspopup="dialog"
         title="Work With Us"
-        className="group fixed right-0 top-[calc(50%+4rem)] z-[70] inline-flex items-center gap-1.5 overflow-hidden rounded-l-2xl border border-r-0 border-brand-400/40 bg-brand-gradient py-2.5 pl-2.5 pr-3 text-white shadow-glow-lg transition-all duration-300 hover:pr-4 hover:shadow-glow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:py-4 sm:pl-3 sm:pr-3"
+        className="group fixed right-0 top-[calc(50%+4rem)] z-[70] inline-flex items-center gap-0 overflow-hidden rounded-l-2xl border border-r-0 border-brand-400/40 bg-brand-gradient py-2.5 pl-2.5 pr-3 text-white shadow-glow-lg transition-all duration-300 hover:shadow-glow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:py-4 sm:pl-3 sm:pr-3"
       >
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-0 bg-white/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
         <Handshake className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
-        <span className="font-display text-xs font-semibold leading-none sm:text-sm">Work With Us</span>
+        <span className="ml-1.5 max-w-[10rem] overflow-hidden whitespace-nowrap font-display text-xs font-semibold leading-none transition-all duration-300 sm:ml-0 sm:max-w-0 sm:group-hover:ml-1.5 sm:group-hover:max-w-[10rem] sm:text-sm">
+          Work With Us
+        </span>
       </button>
 
       <AnimatePresence>
@@ -560,7 +564,7 @@ export function WorkWithUs() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl"
+              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl"
             >
               <button
                 type="button"
@@ -571,7 +575,7 @@ export function WorkWithUs() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="rounded-3xl border border-line bg-white p-5 shadow-soft sm:p-8">
+              <div className="rounded-3xl border border-line bg-white p-5 shadow-soft sm:p-7">
                 <div className="pr-10">
                   <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-brand-700">Work With Us</p>
                   <h2 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-[1.7rem]">
@@ -585,7 +589,7 @@ export function WorkWithUs() {
 
                 {/* Step 1: selection cards — both steps stay mounted while the
                     modal is open, so entered values survive switching. */}
-                <div className={selected === null ? "mt-6 grid gap-3 sm:grid-cols-2" : "hidden"}>
+                <div className={selected === null ? "mt-5 grid gap-3 sm:grid-cols-2" : "hidden"}>
                     <button
                       type="button"
                       onClick={() => choose("Hire Us")}
@@ -618,11 +622,11 @@ export function WorkWithUs() {
                   </div>
 
                 {/* Step 2: forms — mounted for the whole modal session */}
-                <div className={selected === null ? "hidden" : "mt-6"}>
+                <div className={selected === null ? "hidden" : "mt-5"}>
                     <button
                       type="button"
                       onClick={() => setSelected(null)}
-                      className="mb-4 inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-semibold text-slate-500 transition-colors hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+                      className="mb-3 inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-semibold text-slate-500 transition-colors hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" /> Back to options
                     </button>
