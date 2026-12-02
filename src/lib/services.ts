@@ -7,6 +7,7 @@ import {
   Users, Lock, Sparkles, Rocket, Scale, Handshake, Palette, Bot, Cog, Star,
 } from "lucide-react";
 import { socialServiceEntries } from "./services-social";
+import { whiteLabelSeoService } from "./white-label-seo";
 
 export type Service = {
   slug: string;
@@ -1160,6 +1161,7 @@ const serviceEntries: Service[] = [
     ],
     related: ["seo-services", "competitor-analysis", "google-ranking-growth"],
   },
+  whiteLabelSeoService,
   // Social Media Management category (defined in ./services-social)
   ...socialServiceEntries,
 ];
@@ -1167,17 +1169,20 @@ const serviceEntries: Service[] = [
 /** Every service page presents ten visible FAQs; the same array feeds FAQ schema. */
 export const services: Service[] = serviceEntries.map((service) => ({
   ...service,
-  faqs: [
-    ...service.faqs,
-    {
-      q: `What information does Webamazee need to plan ${service.shortName.toLowerCase()}?`,
-      a: "We start with your business goals, target audience, current website or assets, priorities and any practical constraints that affect the scope.",
-    },
-    {
-      q: `Can ${service.shortName.toLowerCase()} be combined with other Webamazee services?`,
-      a: "Yes. Where it supports the goal, we can coordinate this work with website development, SEO, content, redesign or conversion-focused landing pages.",
-    },
-  ].slice(0, 10),
+  faqs:
+    service.slug === "white-label-seo"
+      ? service.faqs
+      : [
+          ...service.faqs,
+          {
+            q: `What information does Webamazee need to plan ${service.shortName.toLowerCase()}?`,
+            a: "We start with your business goals, target audience, current website or assets, priorities and any practical constraints that affect the scope.",
+          },
+          {
+            q: `Can ${service.shortName.toLowerCase()} be combined with other Webamazee services?`,
+            a: "Yes. Where it supports the goal, we can coordinate this work with website development, SEO, content, redesign or conversion-focused landing pages.",
+          },
+        ].slice(0, 10),
 }));
 
 export function getService(slug: string): Service | undefined {

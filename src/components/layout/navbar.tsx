@@ -18,7 +18,7 @@ const links = mainNav.filter((link) => link.label !== "Services" && link.label !
 
 const serviceGroups = [
   { title: "Web Development", slugs: ["website-development", "website-redesign", "landing-page-development", "ecommerce-development"] },
-  { title: "Search & SEO", slugs: ["seo-services", "local-seo", "technical-seo", "google-ranking-growth", "competitor-analysis", "link-building"] },
+  { title: "Search & SEO", slugs: ["seo-services", "white-label-seo", "local-seo", "technical-seo", "google-ranking-growth", "competitor-analysis", "link-building"] },
   { title: "AI & Content", slugs: ["ai-seo", "ai-content-optimization"] },
   { title: "Social Media", slugs: ["social-media-management", "social-media-marketing", "instagram-marketing", "facebook-marketing", "linkedin-marketing", "social-media-advertising"] },
 ];

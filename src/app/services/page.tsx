@@ -19,7 +19,7 @@ const secondary = "inline-flex min-h-[52px] items-center justify-center gap-2 ro
 type Group = { title: string; description: string; slugs: string[]; enquiries?: string[] };
 const groups: Group[] = [
   { title: "Website Design & Development", description: "Build, refresh or expand your website around the people who use it.", slugs: ["website-development", "website-redesign", "landing-page-development", "ecommerce-development"] },
-  { title: "SEO & AI SEO", description: "Strengthen your search foundations and make your content easier to discover.", slugs: ["seo-services", "ai-seo", "technical-seo", "local-seo", "google-ranking-growth"] },
+  { title: "SEO & AI SEO", description: "Strengthen your search foundations and make your content easier to discover.", slugs: ["seo-services", "white-label-seo", "ai-seo", "technical-seo", "local-seo", "google-ranking-growth"] },
   { title: "Digital Marketing & PPC", description: "Plan campaigns and research the opportunities relevant to your market.", slugs: ["competitor-analysis"], enquiries: ["Digital Marketing", "PPC"] },
   { title: "Social Media Marketing", description: "Build your presence and plan campaigns across the platforms your audience uses.", slugs: ["social-media-management", "social-media-marketing", "instagram-marketing", "facebook-marketing", "linkedin-marketing", "social-media-advertising"] },
   { title: "Branding & Creative Design", description: "Explore creative design support for the visual side of your business.", slugs: [], enquiries: ["Logo Designing", "Graphic Designing"] },
