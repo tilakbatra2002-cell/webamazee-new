@@ -88,8 +88,8 @@ const PARTNERSHIP_OPTIONS = [
 ];
 
 const inputCls =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition-all placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10";
-const labelCls = "mb-1.5 block text-sm font-medium text-slate-600";
+  "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-all placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10";
+const labelCls = "mb-1 block text-[13px] font-medium text-slate-600";
 const errorCls = "mt-1 text-xs font-medium text-rose-500";
 const optionalCls = "font-normal text-slate-400";
 
@@ -200,7 +200,7 @@ function HireUsForm() {
         className="absolute -left-[9999px] h-px w-px opacity-0"
       />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="wwu-hire-fullName" className={labelCls}>
             Full Name <span className="text-rose-500">*</span>
@@ -269,7 +269,7 @@ function HireUsForm() {
             id="wwu-hire-details"
             {...register("projectDetails")}
             placeholder="What are you building, and what does success look like?"
-            rows={3}
+            rows={2}
             className={`${inputCls} resize-none`}
           />
           {errors.projectDetails && <p className={errorCls}>{errors.projectDetails.message}</p>}
@@ -285,7 +285,7 @@ function HireUsForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient py-3.5 font-display text-sm font-semibold text-white shadow-glow transition-all hover:shadow-glow-lg disabled:cursor-not-allowed disabled:opacity-70"
+        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient py-3 font-display text-sm font-semibold text-white shadow-glow transition-all hover:shadow-glow-lg disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <>
@@ -372,7 +372,7 @@ function PartnershipForm() {
         className="absolute -left-[9999px] h-px w-px opacity-0"
       />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="wwu-part-fullName" className={labelCls}>
             Full Name <span className="text-rose-500">*</span>
@@ -450,7 +450,7 @@ function PartnershipForm() {
             id="wwu-part-proposal"
             {...register("proposal")}
             placeholder="What kind of collaboration do you have in mind?"
-            rows={3}
+            rows={2}
             className={`${inputCls} resize-none`}
           />
           {errors.proposal && <p className={errorCls}>{errors.proposal.message}</p>}
@@ -466,7 +466,7 @@ function PartnershipForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient py-3.5 font-display text-sm font-semibold text-white shadow-glow transition-all hover:shadow-glow-lg disabled:cursor-not-allowed disabled:opacity-70"
+        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient py-3 font-display text-sm font-semibold text-white shadow-glow transition-all hover:shadow-glow-lg disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? (
           <>
@@ -564,7 +564,7 @@ export function WorkWithUs() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl"
+              className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl"
             >
               <button
                 type="button"
@@ -578,23 +578,19 @@ export function WorkWithUs() {
               <div className="rounded-3xl border border-line bg-white p-5 shadow-soft sm:p-7">
                 <div className="pr-10">
                   <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-brand-700">Work With Us</p>
-                  <h2 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-[1.7rem]">
+                  <h2 className="mt-1.5 font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                     Let&apos;s Work Together
                   </h2>
-                  <p className="mt-2 text-[14px] leading-relaxed text-slate-600">
-                    Whether you need a digital solution or want to build a business partnership, we&apos;d love to hear
-                    from you.
-                  </p>
                 </div>
 
                 {/* Step 1: selection cards — both steps stay mounted while the
                     modal is open, so entered values survive switching. */}
-                <div className={selected === null ? "mt-5 grid gap-3 sm:grid-cols-2" : "hidden"}>
+                <div className={selected === null ? "mt-4 grid gap-3 sm:grid-cols-2" : "hidden"}>
                     <button
                       type="button"
                       onClick={() => choose("Hire Us")}
                       aria-label="Hire Us — start a project enquiry"
-                      className="group rounded-2xl border border-line bg-white p-5 text-left transition-all duration-300 hover:border-brand-600 hover:shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+                      className="group rounded-2xl border border-line bg-white p-4 text-left transition-all duration-300 hover:border-brand-600 hover:shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
                     >
                       <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-gradient-soft text-brand-700">
                         <Briefcase className="h-5 w-5" />
@@ -609,7 +605,7 @@ export function WorkWithUs() {
                       type="button"
                       onClick={() => choose("Partnership")}
                       aria-label="Partnership — start a partnership enquiry"
-                      className="group rounded-2xl border border-line bg-white p-5 text-left transition-all duration-300 hover:border-brand-600 hover:shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+                      className="group rounded-2xl border border-line bg-white p-4 text-left transition-all duration-300 hover:border-brand-600 hover:shadow-glow focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
                     >
                       <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-gradient-soft text-brand-700">
                         <Handshake className="h-5 w-5" />
@@ -622,11 +618,11 @@ export function WorkWithUs() {
                   </div>
 
                 {/* Step 2: forms — mounted for the whole modal session */}
-                <div className={selected === null ? "hidden" : "mt-5"}>
+                <div className={selected === null ? "hidden" : "mt-4"}>
                     <button
                       type="button"
                       onClick={() => setSelected(null)}
-                      className="mb-3 inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-semibold text-slate-500 transition-colors hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+                      className="mb-2.5 inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[13px] font-semibold text-slate-500 transition-colors hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" /> Back to options
                     </button>
