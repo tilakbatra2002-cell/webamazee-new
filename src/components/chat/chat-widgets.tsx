@@ -23,14 +23,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import {
-  BOT_FALLBACKS,
   BOT_GREETING,
   BOT_STARTER_CHIPS,
   CONTACT_EMAIL,
+  INITIAL_CONVERSATION_STATE,
   WHATSAPP_DISPLAY,
-  matchIntent,
+  replyToVisitor,
   whatsappHref,
-  type BotIntent,
+  type ConversationState,
 } from "@/lib/chatbot/knowledge";
 
 /** Official WhatsApp glyph, drawn inline so no icon package is needed. */
@@ -63,6 +63,11 @@ const ACTION_MAP: Record<string, { label: string; href: string }> = {
   "Website design": { label: "Website development", href: "/services/website-development" },
   SEO: { label: "SEO services", href: "/services/seo-services" },
   "E-commerce": { label: "E-commerce development", href: "/services/ecommerce-development" },
+  "Social media marketing": { label: "Social media marketing", href: "/services/social-media-marketing" },
+  "SEO services": { label: "SEO services", href: "/services/seo-services" },
+  "Logistics CRM": { label: "Logistics CRM", href: "/products/logistics-crm" },
+  "Academy CRM": { label: "Academy CRM", href: "/products/academy-crm" },
+  "Contact page": { label: "Contact page", href: "/contact" },
 };
 
 let nextId = 1;
@@ -79,7 +84,7 @@ export function ChatWidgets() {
   const [unread, setUnread] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const fallbackIndex = useRef(0);
+  const conversationRef = useRef<ConversationState>(INITIAL_CONVERSATION_STATE);
 
   /** Keep the newest message in view. */
   useEffect(() => {
@@ -104,41 +109,29 @@ export function ChatWidgets() {
     setMessages((prev) => [...prev, { ...message, id: nextId++ }]);
   }, []);
 
-  /** Answer a question using the knowledge base, or hand off honestly. */
+  /** Answer from the scripted assistant, including greetings and service questions. */
   const respond = useCallback(
     (question: string) => {
       setTyping(true);
-      const intent: BotIntent | null = matchIntent(question);
+      const result = replyToVisitor(question, conversationRef.current);
+      conversationRef.current = result.state;
+      const chips = result.chips ?? [];
+      const mapped = chips
+        .map((chip) => ACTION_MAP[chip])
+        .filter((action): action is { label: string; href: string } => Boolean(action));
+      const actions = [...(result.actions ?? []), ...mapped].filter(
+        (action, index, all) => all.findIndex((item) => item.href === action.href && item.label === action.label) === index,
+      );
 
       window.setTimeout(
         () => {
           setTyping(false);
-          if (!intent) {
-            const text = BOT_FALLBACKS[fallbackIndex.current % BOT_FALLBACKS.length];
-            fallbackIndex.current += 1;
-            push({
-              role: "bot",
-              text,
-              actions: [
-                { label: "Chat on WhatsApp", href: whatsappHref(`Hi, I have a question: ${question}`) },
-                { label: "Email us", href: `mailto:${CONTACT_EMAIL}` },
-              ],
-            });
-            return;
-          }
-
-          const reply = intent.replies[0];
-          const chips = intent.chips ?? [];
-          const actions = chips
-            .map((c) => ACTION_MAP[c])
-            .filter((a): a is { label: string; href: string } => Boolean(a));
-
-          push({ role: "bot", text: reply, chips, actions });
+          push({ role: "bot", text: result.text, chips, actions });
         },
-        520 + Math.min(question.length * 8, 500)
+        420 + Math.min(question.length * 6, 420),
       );
     },
-    [push]
+    [push],
   );
 
   const send = useCallback(
@@ -279,7 +272,7 @@ export function ChatWidgets() {
                     ref={inputRef}
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
-                    placeholder="Ask about services, pricing, timelines…"
+                    placeholder="Say hello, or ask about a service…"
                     aria-label="Your message"
                     className="h-10 min-w-0 flex-1 rounded-full border border-line bg-surface/60 px-3.5 text-[13px] text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand-600 focus:bg-white"
                   />

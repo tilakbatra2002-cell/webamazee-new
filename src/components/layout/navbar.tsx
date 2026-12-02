@@ -36,14 +36,14 @@ const socials = [
   { label: "Calendly", icon: CalendarDays, href: "https://calendly.com/webamazee0411/30min" },
 ];
 
-const navLink = "inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-2 text-[13px] font-medium transition-colors hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 min-[1600px]:px-2.5 min-[1600px]:text-sm";
+const navLink = "font-display inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-2 text-[13px] font-semibold tracking-[-0.015em] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 min-[1400px]:px-2.5 min-[1400px]:text-[13.5px] min-[1600px]:px-3 min-[1600px]:text-sm";
 /* 23px/27px display type made a nine-item menu taller than the phone screen
    and pushed the nested service list off the fold. 17px body type with 44px
    tap targets keeps the menu scannable and still comfortable to hit. */
-const mobileLink = "flex min-h-11 items-center justify-between rounded-lg px-2 text-[17px] font-semibold tracking-[-0.01em] text-ink transition-colors hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600";
+const mobileLink = "font-display flex min-h-11 items-center justify-between rounded-xl px-3 text-[17px] font-semibold tracking-[-0.015em] text-[#0b1528] transition-colors duration-150 hover:bg-[#f4f7fb] hover:text-[#0f6dff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600";
 
 /* Nested links inside Services / Products. */
-const mobileSubLink = "flex min-h-9 items-center rounded-lg px-2.5 py-[7px] text-[13.5px] font-medium leading-snug text-slate-600 transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600";
+const mobileSubLink = "flex min-h-9 items-center rounded-lg px-2.5 py-[7px] text-[13.5px] font-medium leading-snug text-slate-600 transition-colors duration-150 hover:bg-[#eef4ff] hover:text-[#0f6dff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600";
 
 type DesktopMenu = "services" | "products" | null;
 
@@ -164,24 +164,23 @@ export function Navbar() {
 
   function desktopLink(item: (typeof links)[number]) {
     const active = isActive(item.href);
-    return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`${navLink} ${active ? "text-[#0f6dff]" : "text-slate-700"}`}>{item.label}</Link>;
+    return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`${navLink} ${active ? "bg-[#eef4ff] text-[#0f6dff]" : "text-slate-700 hover:bg-[#f4f7fb] hover:text-[#0f6dff]"}`}>{item.label}</Link>;
   }
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-300 motion-reduce:transition-none ${scrolled ? "py-1.5 sm:py-2.5" : "py-3 sm:py-5"}`}>
-        <div className="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
-          <div className={`relative flex items-center justify-between gap-2 rounded-2xl border px-3 transition-[background-color,border-color,box-shadow,height] duration-300 motion-reduce:transition-none sm:h-16 sm:px-5 ${scrolled ? "h-[54px] border-[#dce6f3] bg-white shadow-[0_12px_30px_-16px_rgba(15,40,80,0.3),0_2px_8px_rgba(15,40,80,0.06)] sm:h-[60px]" : "h-14 border-transparent"}`}>
-            <Link href="/" aria-label="Webamazee home" onClick={() => { setDesktopMenu(null); closeMobile(); }} className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"><Logo className={`[&_img]:transition-[height] [&_img]:duration-300 motion-reduce:[&_img]:transition-none ${scrolled ? "[&_img]:h-[28px] sm:[&_img]:h-[36px] lg:[&_img]:h-[38px]" : "[&_img]:h-[30px] sm:[&_img]:h-[38px] lg:[&_img]:h-[40px]"}`} /></Link>
-            <nav aria-label="Primary navigation" className="hidden min-w-0 items-center justify-center gap-x-1.5 xl:flex">
+      <header className={`fixed inset-x-0 top-0 z-50 h-16 border-b backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 motion-reduce:transition-none sm:h-20 ${scrolled ? "border-[#d5e3f4] bg-white/95 shadow-[0_10px_28px_-18px_rgba(15,40,80,0.38)]" : "border-[#e6eef8] bg-white/92"}`}>
+        <div className="relative mx-auto flex h-full max-w-[1500px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <Link href="/" aria-label="Webamazee home" onClick={() => { setDesktopMenu(null); closeMobile(); }} className="relative z-10 inline-flex shrink-0 items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"><Logo className="[&_img]:h-[34px] sm:[&_img]:h-10 xl:[&_img]:h-9 min-[1440px]:[&_img]:h-10" /></Link>
+            <nav aria-label="Primary navigation" className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-x-0.5 min-[1400px]:gap-x-1 min-[1600px]:gap-x-1.5 xl:flex">
               {desktopLink(links[0])}
               {desktopLink(links[1])}
               <div ref={servicesRef} className="relative" onPointerEnter={(event) => { if (event.pointerType === "mouse") { hoverOpenedRef.current = "services"; setDesktopMenu("services"); } }} onPointerLeave={(event) => { if (event.pointerType === "mouse") { hoverOpenedRef.current = null; setDesktopMenu((current) => current === "services" ? null : current); } }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDesktopMenu((current) => current === "services" ? null : current); }}>
-                <div className={`flex items-center ${serviceActive || desktopMenu === "services" ? "text-brand-700" : "text-slate-600"}`}>
+                <div className={`flex items-center rounded-full pr-0.5 transition-colors duration-200 ${serviceActive || desktopMenu === "services" ? "bg-[#eef4ff] text-[#0f6dff]" : "text-slate-700 hover:bg-[#f4f7fb] hover:text-[#0f6dff]"}`}>
                   <Link href="/services" onClick={() => setDesktopMenu(null)} aria-current={pathname === "/services" ? "page" : undefined} className={`${navLink} pr-0 min-[1600px]:pr-0`}>Services</Link>
-                  <button type="button" aria-label="Toggle services menu" aria-expanded={desktopMenu === "services"} aria-controls="desktop-services" onClick={(event) => { if (event.detail > 0 && hoverOpenedRef.current === "services" && desktopMenu === "services") { hoverOpenedRef.current = null; return; } hoverOpenedRef.current = null; setDesktopMenu((current) => current === "services" ? null : "services"); }} className="inline-flex min-h-10 items-center rounded-full px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"><ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${desktopMenu === "services" ? "rotate-180" : ""}`} /></button>
+                  <button type="button" aria-label="Toggle services menu" aria-expanded={desktopMenu === "services"} aria-controls="desktop-services" onClick={(event) => { if (event.detail > 0 && hoverOpenedRef.current === "services" && desktopMenu === "services") { hoverOpenedRef.current = null; return; } hoverOpenedRef.current = null; setDesktopMenu((current) => current === "services" ? null : "services"); }} className="inline-flex min-h-10 items-center rounded-full px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"><ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform duration-200 ${desktopMenu === "services" ? "rotate-180" : ""}`} /></button>
                 </div>
-                <div id="desktop-services" aria-hidden={desktopMenu !== "services"} inert={desktopMenu !== "services"} className={`absolute left-1/2 top-full w-[800px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3 transition-[opacity,transform] duration-200 motion-reduce:transition-none ${desktopMenu === "services" ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"}`}>
+                <div id="desktop-services" aria-hidden={desktopMenu !== "services"} inert={desktopMenu !== "services"} className={`absolute left-1/2 top-full w-[800px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${desktopMenu === "services" ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}>
                   <div className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-lift-lg">
                     <div className="grid grid-cols-[210px_1fr]">
                       <div className="border-r border-slate-100 bg-[#f7f9fc] p-4">
@@ -215,11 +214,11 @@ export function Navbar() {
                 </div>
               </div>
               <div ref={productsRef} className="relative" onPointerEnter={(event) => { if (event.pointerType === "mouse") { hoverOpenedRef.current = "products"; setDesktopMenu("products"); } }} onPointerLeave={(event) => { if (event.pointerType === "mouse") { hoverOpenedRef.current = null; setDesktopMenu((current) => current === "products" ? null : current); } }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDesktopMenu((current) => current === "products" ? null : current); }}>
-                <div className={`flex items-center ${productsActive || desktopMenu === "products" ? "text-brand-700" : "text-slate-600"}`}>
+                <div className={`flex items-center rounded-full pr-0.5 transition-colors duration-200 ${productsActive || desktopMenu === "products" ? "bg-[#eef4ff] text-[#0f6dff]" : "text-slate-700 hover:bg-[#f4f7fb] hover:text-[#0f6dff]"}`}>
                   <Link href="/products" onClick={() => setDesktopMenu(null)} aria-current={pathname === "/products" ? "page" : undefined} className={`${navLink} pr-0 min-[1600px]:pr-0`}>Products</Link>
-                  <button type="button" aria-label="Toggle products menu" aria-expanded={desktopMenu === "products"} aria-controls="desktop-products" onClick={(event) => { if (event.detail > 0 && hoverOpenedRef.current === "products" && desktopMenu === "products") { hoverOpenedRef.current = null; return; } hoverOpenedRef.current = null; setDesktopMenu((current) => current === "products" ? null : "products"); }} className="inline-flex min-h-10 items-center rounded-full px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"><ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${desktopMenu === "products" ? "rotate-180" : ""}`} /></button>
+                  <button type="button" aria-label="Toggle products menu" aria-expanded={desktopMenu === "products"} aria-controls="desktop-products" onClick={(event) => { if (event.detail > 0 && hoverOpenedRef.current === "products" && desktopMenu === "products") { hoverOpenedRef.current = null; return; } hoverOpenedRef.current = null; setDesktopMenu((current) => current === "products" ? null : "products"); }} className="inline-flex min-h-10 items-center rounded-full px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"><ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform duration-200 ${desktopMenu === "products" ? "rotate-180" : ""}`} /></button>
                 </div>
-                <div id="desktop-products" aria-hidden={desktopMenu !== "products"} inert={desktopMenu !== "products"} className={`absolute left-0 top-full w-[500px] max-w-[calc(100vw-2rem)] pt-3 transition-[opacity,transform] duration-200 motion-reduce:transition-none ${desktopMenu === "products" ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"}`}>
+                <div id="desktop-products" aria-hidden={desktopMenu !== "products"} inert={desktopMenu !== "products"} className={`absolute left-0 top-full w-[500px] max-w-[calc(100vw-2rem)] pt-3 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${desktopMenu === "products" ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"}`}>
                   <div className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-lift-lg">
                     <div className="px-5 pb-4 pt-5">
                       <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-brand-700">Our Products</p>
@@ -234,43 +233,41 @@ export function Navbar() {
               </div>
               {links.slice(2).map(desktopLink)}
             </nav>
-            <div className="hidden shrink-0 items-center gap-3 xl:flex">
-              <div className="hidden items-center gap-2 min-[1440px]:flex">
-                <a href="tel:+918360532487" aria-label="Call Webamazee at +91 83605 32487" className="grid h-10 w-10 place-items-center rounded-full bg-brand-50 text-brand-700"><Phone className="h-4 w-4" /></a>
-                <span className="flex flex-col leading-tight"><a href="tel:+918360532487" className="whitespace-nowrap text-[13px] font-semibold text-ink hover:text-brand-700">+91 83605 32487</a><a href="mailto:info@webamazee.com" className="whitespace-nowrap text-[11px] text-slate-500 hover:text-brand-700">info@webamazee.com</a></span>
+            <div className="relative z-10 flex shrink-0 items-center gap-2 sm:gap-2.5">
+              <div className="hidden items-center gap-2.5 min-[1440px]:flex">
+                <a href="tel:+918360532487" aria-label="Call Webamazee at +91 83605 32487" className="grid h-10 w-10 place-items-center rounded-full border border-[#d7e6fb] bg-[#f3f8ff] text-[#0f6dff] transition-colors hover:border-[#0f6dff]/30 hover:bg-[#eaf3ff]"><Phone className="h-4 w-4" /></a>
+                <span className="flex flex-col leading-tight"><a href="tel:+918360532487" className="font-display whitespace-nowrap text-[13px] font-semibold tracking-[-0.01em] text-[#0b1528] hover:text-[#0f6dff]">+91 83605 32487</a><a href="mailto:info@webamazee.com" className="whitespace-nowrap text-[11.5px] text-slate-500 hover:text-[#0f6dff]">info@webamazee.com</a></span>
               </div>
-              <Link href="/contact" className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full bg-brand-600 px-5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">Let&apos;s Talk</Link>
+              <Link href="/contact" className="font-display group hidden h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#0f6dff] px-4 text-[13px] font-semibold tracking-[-0.01em] text-white shadow-[0_8px_18px_-10px_rgba(15,109,255,0.9)] transition-[background-color,box-shadow] duration-200 hover:bg-[#0b57d0] hover:shadow-[0_12px_22px_-10px_rgba(15,109,255,0.85)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 min-[1440px]:h-11 min-[1440px]:px-5 min-[1440px]:text-sm xl:inline-flex">Let&apos;s Talk <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-px group-hover:translate-x-px" /></Link>
+              <button ref={mobileTriggerRef} type="button" onClick={() => setMobileOpen(true)} aria-label="Open navigation menu" aria-expanded={mobileOpen} aria-controls="new-mobile-navigation" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#e1e8f2] bg-white text-[#0b1528] shadow-sm transition-colors hover:border-[#0f6dff]/30 hover:text-[#0f6dff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 xl:hidden"><Menu className="h-5 w-5" /></button>
             </div>
-            <button ref={mobileTriggerRef} type="button" onClick={() => setMobileOpen(true)} aria-label="Open navigation menu" aria-expanded={mobileOpen} aria-controls="new-mobile-navigation" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-ink transition-colors hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 xl:hidden"><Menu className="h-5 w-5" /></button>
           </div>
-        </div>
       </header>
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div id="new-mobile-navigation" ref={mobileRef} role="dialog" aria-modal="true" aria-label="Mobile navigation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2 }} className="fixed inset-0 z-[80] flex flex-col bg-white xl:hidden">
-            {/* Header — matches the 104px site header so the switch is seamless. */}
-            <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-line px-4">
+          <motion.div id="new-mobile-navigation" ref={mobileRef} role="dialog" aria-modal="true" aria-label="Mobile navigation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2 }} className="fixed inset-0 z-[80] flex flex-col bg-[#f7f9fc] xl:hidden">
+            <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#e6eef8] bg-white px-4 sm:h-20 sm:px-6">
               <Link href="/" aria-label="Webamazee home" onClick={closeMobile}>
-                <Logo />
+                <Logo className="[&_img]:h-[34px] sm:[&_img]:h-10" />
               </Link>
-              <button ref={mobileCloseRef} type="button" onClick={() => { closeMobile(); mobileTriggerRef.current?.focus(); }} aria-label="Close navigation menu" className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white text-ink transition-colors hover:border-slate-300 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"><X className="h-5 w-5" /></button>
+              <button ref={mobileCloseRef} type="button" onClick={() => { closeMobile(); mobileTriggerRef.current?.focus(); }} aria-label="Close navigation menu" className="grid h-10 w-10 place-items-center rounded-full border border-[#e1e8f2] bg-white text-[#0b1528] shadow-sm transition-colors hover:border-[#0f6dff]/30 hover:text-[#0f6dff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"><X className="h-5 w-5" /></button>
             </div>
 
-            <nav aria-label="Mobile navigation links" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-6 pt-3">
-              <div className="mx-auto max-w-xl">
+            <nav aria-label="Mobile navigation links" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-8 pt-3">
+              <div className="mx-auto max-w-xl rounded-2xl bg-white px-2 py-2 shadow-[0_1px_2px_rgba(15,40,80,0.04)] ring-1 ring-[#e7eef6]">
                 {/* Plain links, Home through About. */}
                 <div className="space-y-0.5">
                   {links.slice(0, 2).map((item) => (
-                    <Link key={item.href} href={item.href} onClick={closeMobile} aria-current={isActive(item.href) ? "page" : undefined} className={`${mobileLink} ${isActive(item.href) ? "text-brand-700" : ""}`}>{item.label}</Link>
+                    <Link key={item.href} href={item.href} onClick={closeMobile} aria-current={isActive(item.href) ? "page" : undefined} className={`${mobileLink} ${isActive(item.href) ? "bg-[#eef4ff] text-[#0f6dff]" : ""}`}>{item.label}</Link>
                   ))}
                 </div>
 
                 {/* Services — grouped, so 14 links read as a structure. */}
                 <div className="mt-1 border-t border-line pt-1">
                   <div className="flex items-center gap-1">
-                    <Link href="/services" onClick={closeMobile} aria-current={pathname === "/services" ? "page" : undefined} className={`${mobileLink} min-w-0 flex-1 ${serviceActive ? "text-brand-700" : ""}`}>Services</Link>
-                    <button type="button" aria-label="Toggle services menu" aria-expanded={mobileServices} aria-controls="mobile-services" onClick={() => setMobileServices((value) => !value)} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-brand-600 transition-colors hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"><ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${mobileServices ? "rotate-180" : ""}`} /></button>
+                    <Link href="/services" onClick={closeMobile} aria-current={pathname === "/services" ? "page" : undefined} className={`${mobileLink} min-w-0 flex-1 ${serviceActive ? "bg-[#eef4ff] text-[#0f6dff]" : ""}`}>Services</Link>
+                    <button type="button" aria-label="Toggle services menu" aria-expanded={mobileServices} aria-controls="mobile-services" onClick={() => setMobileServices((value) => !value)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#0f6dff] transition-colors hover:bg-[#eef4ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"><ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${mobileServices ? "rotate-180" : ""}`} /></button>
                   </div>
 
                   <div id="mobile-services" aria-hidden={!mobileServices} inert={!mobileServices} className={`mobile-disclosure ${mobileServices ? "is-open" : ""} ${reduceMotion ? "motion-reduce" : ""}`}>
@@ -281,7 +278,7 @@ export function Navbar() {
                         <div key={group.title} className="mt-2.5 first:mt-1">
                           <p className="px-2.5 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">{group.title}</p>
                           {group.items.map((service) => (
-                            <Link key={service.href} href={service.href} onClick={closeMobile} aria-current={pathname === service.href ? "page" : undefined} className={`${mobileSubLink} ${pathname === service.href ? "bg-brand-50/70 font-semibold text-brand-700" : ""}`}>{service.label}</Link>
+                            <Link key={service.href} href={service.href} onClick={closeMobile} aria-current={pathname === service.href ? "page" : undefined} className={`${mobileSubLink} ${pathname === service.href ? "bg-[#eef4ff] font-semibold text-[#0f6dff]" : ""}`}>{service.label}</Link>
                           ))}
                         </div>
                       ))}
@@ -294,15 +291,15 @@ export function Navbar() {
                 {/* Products */}
                 <div className="border-t border-line pt-1">
                   <div className="flex items-center gap-1">
-                    <Link href="/products" onClick={closeMobile} aria-current={pathname === "/products" ? "page" : undefined} className={`${mobileLink} min-w-0 flex-1 ${productsActive ? "text-brand-700" : ""}`}>Products</Link>
-                    <button type="button" aria-label="Toggle products menu" aria-expanded={mobileProducts} aria-controls="mobile-products" onClick={() => setMobileProducts((value) => !value)} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-brand-600 transition-colors hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"><ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${mobileProducts ? "rotate-180" : ""}`} /></button>
+                    <Link href="/products" onClick={closeMobile} aria-current={pathname === "/products" ? "page" : undefined} className={`${mobileLink} min-w-0 flex-1 ${productsActive ? "bg-[#eef4ff] text-[#0f6dff]" : ""}`}>Products</Link>
+                    <button type="button" aria-label="Toggle products menu" aria-expanded={mobileProducts} aria-controls="mobile-products" onClick={() => setMobileProducts((value) => !value)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#0f6dff] transition-colors hover:bg-[#eef4ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"><ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${mobileProducts ? "rotate-180" : ""}`} /></button>
                   </div>
                   <div id="mobile-products" aria-hidden={!mobileProducts} inert={!mobileProducts} className={`mobile-disclosure ${mobileProducts ? "is-open" : ""} ${reduceMotion ? "motion-reduce" : ""}`}>
                     <div className="min-h-0">
                     <div className="mb-2 ml-2 border-l border-line pl-2.5">
                       <Link href="/products" onClick={closeMobile} className={`${mobileSubLink} font-semibold text-brand-700`}>View all products</Link>
                       {productLinks.map((product) => (
-                        <Link key={product.href} href={product.href} onClick={closeMobile} aria-current={pathname === product.href ? "page" : undefined} className={`${mobileSubLink} ${pathname === product.href ? "bg-brand-50/70 font-semibold text-brand-700" : ""}`}>{product.label}</Link>
+                        <Link key={product.href} href={product.href} onClick={closeMobile} aria-current={pathname === product.href ? "page" : undefined} className={`${mobileSubLink} ${pathname === product.href ? "bg-[#eef4ff] font-semibold text-[#0f6dff]" : ""}`}>{product.label}</Link>
                       ))}
                     </div>
                     </div>
@@ -312,14 +309,14 @@ export function Navbar() {
                 {/* Remaining plain links. */}
                 <div className="space-y-0.5 border-t border-line pt-1">
                   {links.slice(2).map((item) => (
-                    <Link key={item.href} href={item.href} onClick={closeMobile} aria-current={isActive(item.href) ? "page" : undefined} className={`${mobileLink} ${isActive(item.href) ? "text-brand-700" : ""}`}>{item.label}</Link>
+                    <Link key={item.href} href={item.href} onClick={closeMobile} aria-current={isActive(item.href) ? "page" : undefined} className={`${mobileLink} ${isActive(item.href) ? "bg-[#eef4ff] text-[#0f6dff]" : ""}`}>{item.label}</Link>
                   ))}
                 </div>
 
                 {/* Actions */}
                 <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-line pt-4">
-                  <Link href="/contact" onClick={closeMobile} className="inline-flex h-12 items-center justify-center rounded-full bg-[#0f6dff] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#0b57d0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">Let&apos;s Talk</Link>
-                  <button type="button" onClick={() => { closeMobile(); openAudit(); }} className="inline-flex h-12 items-center justify-center rounded-full border border-line bg-white px-4 text-[14px] font-semibold text-ink transition-colors hover:border-brand-600/40 hover:text-brand-700">Free Audit</button>
+                  <Link href="/contact" onClick={closeMobile} className="font-display inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[#0f6dff] px-4 text-[14px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(15,109,255,0.9)] transition-colors hover:bg-[#0b57d0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">Let&apos;s Talk <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+                  <button type="button" onClick={() => { closeMobile(); openAudit(); }} className="font-display inline-flex h-12 items-center justify-center rounded-full border border-[#d7e2f0] bg-white px-4 text-[14px] font-semibold text-[#0b1528] transition-colors hover:border-[#0f6dff]/40 hover:text-[#0f6dff]">Free Audit</button>
                 </div>
 
                 {/* Contact rows */}
