@@ -15,6 +15,7 @@ import { trackEvent } from "@/lib/analytics";
 import { ServiceIcon } from "@/components/services/service-icon";
 import { ProductEnquiryModal } from "@/components/product/product-enquiry-modal";
 import { AcademyPreview } from "@/components/product/product-previews";
+import { ACADEMY_FAQS } from "@/lib/academy-faqs";
 import type { Product } from "@/lib/products";
 
 type ModuleCategory = "all" | "admissions" | "academics" | "finance";
@@ -90,6 +91,36 @@ const MULTI_TENANT_POINTS = [
   },
 ];
 
+/**
+ * "What is Academy CRM software?" explainer blocks.
+ * Content source: approved document "Academy CRM — FINAL PAGE COPY
+ * (implementation-ready)", section 4.2 — implemented verbatim.
+ * Every capability mentioned maps to a real module in `product.capabilities`
+ * (see src/lib/products.ts) — no invented functionality.
+ */
+const WHAT_IS_BLOCKS = [
+  {
+    title: "Coaching Institute Management Software",
+    body: "A coaching institute management software connects the enrolment side of the business — leads, enquiries and admissions — with academic operations such as courses, batches and attendance, and with finance: fees and payments. Instead of registers, spreadsheets and chat groups, your team works from one shared record, so a student's journey from first enquiry to fee clearance stays connected.",
+  },
+  {
+    title: "Student and Lead Management",
+    body: "The Leads, Students and Follow-ups modules keep every enquiry and every student record in one place. The front desk captures enquiries and tracks follow-ups, while the Students module holds each student's academic and contact record — so counsellors and managers see the full history without chasing files.",
+  },
+  {
+    title: "Enquiry and Admission Management",
+    body: "The Admissions module moves each enquiry through a clear admissions process, and a confirmed admission becomes a student record. The Dashboard shows admissions and fee collection at a glance, so owners always know where the pipeline stands.",
+  },
+  {
+    title: "Courses, Batches and Attendance",
+    body: "Courses organize the programs your academy offers. Batches manage schedules, capacity and enrollment, and the Teachers module keeps assignments and schedules organized. Attendance is recorded and tracked for every batch, giving you consistent records across the academy.",
+  },
+  {
+    title: "Fees, Payment Records and Reporting",
+    body: "The Fees module tracks fee structures, dues and collection status, and Payments records each payment against a clear financial history. Reports cover admissions, attendance and fees, so managers can review how the institute is performing without building spreadsheets by hand.",
+  },
+];
+
 function AcademyCtaGroup({
   productName,
   primaryLabel,
@@ -101,9 +132,9 @@ function AcademyCtaGroup({
   secondaryLabel: string;
   variant?: "light" | "dark";
 }) {
-  const [modal, setModal] = useState<"Try for Free" | "Book a Demo" | null>(null);
+  const [modal, setModal] = useState<"Request Access" | "Book a Demo" | null>(null);
 
-  function open(type: "Try for Free" | "Book a Demo") {
+  function open(type: "Request Access" | "Book a Demo") {
     setModal(type);
     trackEvent("product_enquiry_opened", { product: productName, requestType: type });
   }
@@ -118,7 +149,7 @@ function AcademyCtaGroup({
   return (
     <>
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={() => open("Try for Free")} className={primaryCls}>
+        <button type="button" onClick={() => open("Request Access")} className={primaryCls}>
           {primaryLabel}
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </button>
@@ -132,7 +163,7 @@ function AcademyCtaGroup({
         open={modal !== null}
         onClose={() => setModal(null)}
         productName={productName}
-        requestType={modal ?? "Try for Free"}
+        requestType={modal ?? "Request Access"}
       />
     </>
   );
@@ -217,6 +248,14 @@ export function AcademyRedesign({ product }: { product: Product }) {
                   <span aria-hidden="true" className="text-slate-300">/</span>
                   <a href="#features" className="hover:text-[#0f6dff]">
                     Explore all {product.capabilities.length} modules
+                  </a>
+                  <span aria-hidden="true" className="text-slate-300">/</span>
+                  <a href="#overview" className="hover:text-[#0f6dff]">
+                    What is Academy CRM?
+                  </a>
+                  <span aria-hidden="true" className="text-slate-300">/</span>
+                  <a href="#faq" className="hover:text-[#0f6dff]">
+                    FAQs
                   </a>
                 </p>
               </div>
@@ -358,6 +397,43 @@ export function AcademyRedesign({ product }: { product: Product }) {
           </div>
         </section>
 
+        {/* 1B. WHAT IS ACADEMY CRM? (approved copy — section 4.2) */}
+        <section id="overview" className="scroll-mt-24 bg-white py-10">
+          <div className={CONTAINER}>
+            <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-12">
+              <div>
+                <p className={EYEBROW}>Overview</p>
+                <h2 className={`${HEADING} mt-2 max-w-xl`}>
+                  Academy CRM Software, Explained for Coaching Institutes
+                </h2>
+              </div>
+              <p className="max-w-2xl text-[15px] leading-relaxed text-slate-600 lg:justify-self-end">
+                Academy CRM is a coaching CRM that joins student relationship
+                management with daily academy operations. Academy CRM brings leads,
+                students, admissions, courses, batches, attendance, fees and
+                follow-ups into one platform — explore all{" "}
+                <Link href="/products" className="font-semibold text-[#0f6dff] hover:underline">
+                  Webamazee products
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="mt-7 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {WHAT_IS_BLOCKS.map((block) => (
+                <div key={block.title} className="border-t border-slate-200 py-4">
+                  <h3 className="font-display text-[16px] font-bold text-[#0b1528]">
+                    {block.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+                    {block.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 2. THE PROBLEM */}
         <section id="challenges" className="scroll-mt-24 bg-white py-10">
           <div className={CONTAINER}>
@@ -365,7 +441,7 @@ export function AcademyRedesign({ product }: { product: Product }) {
               <div>
                 <p className={EYEBROW}>The Problem</p>
                 <h2 className={`${HEADING} mt-2 max-w-xl`}>
-                  Real Operational Challenges, Solved
+                  Why Coaching Institutes Need Academy CRM
                 </h2>
               </div>
               <p className="max-w-2xl text-[15px] leading-relaxed text-slate-600 lg:justify-self-end">
@@ -423,7 +499,7 @@ export function AcademyRedesign({ product }: { product: Product }) {
               <div>
                 <p className={EYEBROW}>The Solution</p>
                 <h2 className={`${HEADING} mt-2`}>
-                  One Platform. Every Step of the Workflow.
+                  Academy Management CRM: From Lead to Follow-up in One Workflow
                 </h2>
               </div>
               <p className="max-w-xl text-[15px] leading-relaxed text-slate-600 lg:justify-self-end">
@@ -523,7 +599,7 @@ export function AcademyRedesign({ product }: { product: Product }) {
               <div>
                 <p className={EYEBROW}>Features</p>
                 <h2 className={`${HEADING} mt-2 max-w-xl`}>
-                  Everything You Need to Run {product.industry}
+                  Academy CRM Features for Coaching and Training Institutes
                 </h2>
                 <p className="mt-2.5 max-w-xl text-[15px] leading-relaxed text-slate-600">
                   A complete set of modules built around how {product.industry.toLowerCase()} businesses actually operate.
@@ -591,10 +667,13 @@ export function AcademyRedesign({ product }: { product: Product }) {
               <div>
                 <p className={EYEBROW}>Suitable For</p>
                 <h2 className={`${HEADING} mt-2`}>
-                  Built for a Wide Range of Education Businesses
+                  Who Should Use Academy CRM?
                 </h2>
                 <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
-                  {product.positioning}
+                  Academy CRM is built for education and training businesses that
+                  need enquiries, admissions, students, batches, attendance and
+                  fees managed in one place — from single-centre institutes to
+                  growing academies.
                 </p>
               </div>
 
@@ -624,7 +703,7 @@ export function AcademyRedesign({ product }: { product: Product }) {
             <div>
               <p className={EYEBROW}>Team Management</p>
               <h2 className={`${HEADING} mt-2`}>
-                Role-Based Access for Every Team Member
+                Role-Based Access in Your Academy CRM Software
               </h2>
               <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
                 Different users get different permissions, so each person sees exactly what they need.
@@ -734,6 +813,44 @@ export function AcademyRedesign({ product }: { product: Product }) {
           </div>
         </section>
 
+        {/* 7B. ACADEMY CRM FAQS (approved copy — section 4.9) */}
+        <section id="faq" className="scroll-mt-24 bg-white py-10">
+          <div className={`${CONTAINER} grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12`}>
+            <div>
+              <p className={EYEBROW}>FAQs</p>
+              <h2 className={`${HEADING} mt-2`}>
+                Academy CRM FAQs
+              </h2>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-slate-600">
+                Answers about what Academy CRM does, how it fits coaching
+                institutes, and how it compares to a generic CRM or a full
+                institute ERP.
+              </p>
+              <p className="mt-4 max-w-md text-[14px] leading-relaxed text-slate-600">
+                Still have questions?{" "}
+                <Link href="/contact" className="font-semibold text-[#0f6dff] hover:underline">
+                  Contact the Webamazee team
+                </Link>{" "}
+                or use the Request Access and Book a Demo buttons to send a product
+                enquiry.
+              </p>
+            </div>
+
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
+              {ACADEMY_FAQS.map((faq) => (
+                <div key={faq.q} className="py-4">
+                  <h3 className="font-display text-[15.5px] font-bold text-[#0b1528]">
+                    {faq.q}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 8. FINAL CTA */}
         <section className="bg-white py-10">
           <div className={CONTAINER}>
@@ -743,7 +860,7 @@ export function AcademyRedesign({ product }: { product: Product }) {
                   {product.eyebrow}
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-                  Ready to modernise your academy operations?
+                  Ready to See Academy CRM in Action?
                 </h2>
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-300">
                   {product.supportingCopy}

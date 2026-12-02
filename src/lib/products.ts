@@ -135,25 +135,19 @@ export const products: Product[] = [
     shortName: "Academy CRM",
     industry: "Coaching & Education",
     tagline: "Academy CRM for Modern Education Businesses",
-    metaTitle: "Academy CRM Software for Coaching Institutes & Academies",
+    metaTitle: "Academy CRM Software for Coaching Institutes | Webamazee",
     metaDescription:
-      "Academy CRM by Webamazee: a coaching institute CRM and education CRM to manage students, admissions, batches, attendance and fees from one student management CRM platform.",
-    metaKeywords: [
-      "academy CRM",
-      "coaching institute CRM",
-      "education CRM",
-      "student management CRM",
-    ],
+      "Academy CRM is coaching institute management software for admissions, batches, attendance, fees and follow-ups — one education CRM platform by Webamazee.",
     icon: "GraduationCap",
     eyebrow: "LIVE PRODUCT",
-    heading: "Academy CRM for Modern Education Businesses",
+    heading: "Academy CRM Software for Coaching Institutes",
     supportingCopy:
-      "Manage students, leads, admissions, batches, attendance, fees and academy operations from one centralized platform.",
+      "Built for coaching institutes and academies: manage leads, students, admissions, batches, attendance, fees and follow-ups — your complete CRM for education businesses in one centralized platform.",
     positioning:
       "A complete CRM and management platform for coaching institutes and academies.",
     description:
       "Manage students, admissions, courses, batches, teachers, attendance, fees, communication and daily academy operations from one platform.",
-    primaryCta: "Try for Free",
+    primaryCta: "Request Access",
     secondaryCta: "Book a Demo",
     badge: "LIVE",
     status: "LIVE",
