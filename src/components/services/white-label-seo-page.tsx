@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   BadgeCheck,
   Check,
+  CheckCircle2,
   FileSearch,
   Link2,
   MapPin,
@@ -14,7 +15,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
-import { WhiteLabelSeoEnquiryForm } from "@/components/services/white-label-seo-enquiry-form";
 import {
   container,
   eyebrow,
@@ -22,7 +22,6 @@ import {
   lead,
   primary,
   secondary,
-  secondaryOnDark,
   sectionMuted,
   sectionWhite,
 } from "@/components/services/seo/seo-theme";
@@ -83,7 +82,7 @@ export function WhiteLabelSeoPage() {
                 Tell us the work you need. We confirm the scope before anything starts. Rankings, traffic and links are not guaranteed.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link href="#request-seo-services" className={ctaClass}>
+                <Link href="/contact" className={ctaClass}>
                   {WHITE_LABEL_PRIMARY_CTA}
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
@@ -122,7 +121,7 @@ export function WhiteLabelSeoPage() {
               <p className="mt-4 text-[12.5px] leading-relaxed text-slate-500">
                 Choose one service or several. The scope is confirmed before work starts.
               </p>
-              <Link href="#request-seo-services" className={`${ctaClass} mt-5 w-full`}>
+              <Link href="/contact" className={`${ctaClass} mt-5 w-full`}>
                 {WHITE_LABEL_PRIMARY_CTA}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
@@ -399,40 +398,40 @@ export function WhiteLabelSeoPage() {
           </div>
         </section>
 
-        <section id="request-seo-services" className="scroll-mt-28 bg-[#0b1528] py-12 text-white sm:py-14">
-          <div className={`${container} grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-12`}>
-            <div>
-              <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#87b4ff]">Request the service</p>
-              <h2 className="mt-2 font-display text-[1.85rem] font-bold leading-[1.16] tracking-[-0.025em] sm:text-[2.4rem]">
-                Get White Label SEO Services
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-slate-300">
-                Tell us which SEO you need to deliver under your brand. Request an SEO consultation through the same form. We will use the enquiry to confirm the scope. It does not publish a price, create an account or start work.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a href="#wls-name" className={ctaClass}>
-                  {WHITE_LABEL_PRIMARY_CTA}
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </a>
-                <a href="#wls-name" className={`${secondaryOnDark} font-display`}>
-                  {WHITE_LABEL_SECONDARY_CTA}
-                </a>
+        {/* Closing CTA */}
+        <section id="request-seo-services" className="scroll-mt-28 bg-white py-12 sm:py-14">
+          <div className={container}>
+            <div className="grid gap-6 rounded-2xl bg-[#0b1528] p-6 text-white sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+              <div>
+                <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#87b4ff]">
+                  White Label SEO
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+                  Ready to grow with White Label SEO?
+                </h2>
+                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-300">
+                  Get a free audit and a personalised strategy - no obligation.
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-slate-300">
+                  {["Free personalised roadmap", "Personal follow-up from our team", "No lock in"].map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-[#87b4ff]" /> {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="mt-5 text-[13px] leading-relaxed text-slate-400">
-                Both actions open this service enquiry. The automated homepage check remains available at{" "}
-                <Link href="/free-seo-audit" className="font-semibold text-white underline decoration-white/30 underline-offset-2 hover:decoration-white">
-                  /free-seo-audit
+              <div className="flex flex-wrap gap-3">
+                <Link href="/contact" className={primary}>
+                  Get a free proposal <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
-                . It is not this enquiry.
-              </p>
-            </div>
-            <div className="rounded-2xl bg-white p-5 text-[#0b1528] sm:p-6">
-              <h3 className="font-display text-xl font-bold">Service enquiry</h3>
-              <p className="mt-1 text-[14px] leading-relaxed text-slate-600">
-                Use this form to request white label SEO services or an SEO consultation. We reply through the same contact process used for other Webamazee service enquiries.
-              </p>
-              <div className="mt-5">
-                <WhiteLabelSeoEnquiryForm />
+                <a
+                  href="https://calendly.com/webamazee0411/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-slate-500 px-6 text-sm font-bold text-white hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Book a call <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </a>
               </div>
             </div>
           </div>

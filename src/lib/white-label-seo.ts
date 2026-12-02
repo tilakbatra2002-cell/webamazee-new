@@ -61,7 +61,7 @@ export const WHITE_LABEL_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do I get started?",
-    a: "Choose Get White Label SEO Services or Request an SEO Consultation. Both open the enquiry form on this page. We use the same contact process as other Webamazee service enquiries. This is a request for SEO services, not a free trial.",
+    a: "Request a proposal through our contact page or book a call with our team. We will discuss your agency's requirements, agree on the scope, and provide a tailored plan. This is a request for SEO services, not a free trial.",
   },
 ];
 
