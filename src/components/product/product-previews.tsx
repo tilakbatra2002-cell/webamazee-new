@@ -33,12 +33,24 @@ function StatChip({
   );
 }
 
-export function LogisticsPreview({ compact = false }: { compact?: boolean }) {
+export function LogisticsPreview({
+  compact = false,
+  revenueValue = "₹4.2L",
+  label = "Illustrative Logistics CRM dashboard preview showing demo shipment, order, customer, fleet and revenue data",
+  showActivity = true,
+}: {
+  compact?: boolean;
+  /** Logistics page passes "Demo". Other pages keep the existing fictional value. */
+  revenueValue?: string;
+  label?: string;
+  /** Logistics page overview shows stats only. Shipment lanes stay in their own preview. */
+  showActivity?: boolean;
+}) {
   return (
     <div
       className="rounded-2xl border border-line bg-white p-4 shadow-inner-soft"
       role="img"
-      aria-label="Illustrative Logistics CRM dashboard preview showing demo shipment, order, customer, fleet and revenue data"
+      aria-label={label}
     >
       <div className="mb-3 flex items-center justify-between">
         <p className="text-xs font-semibold text-slate-500">Logistics Overview</p>
@@ -48,9 +60,9 @@ export function LogisticsPreview({ compact = false }: { compact?: boolean }) {
         <StatChip icon={Package} label="Active Shipments" value="128" />
         <StatChip icon={Truck} label="Fleet On Road" value="34" />
         <StatChip icon={Users} label="Customers" value="212" />
-        <StatChip icon={Wallet} label="Revenue (Demo)" value="₹4.2L" />
+        <StatChip icon={Wallet} label="Revenue (Demo)" value={revenueValue} />
       </div>
-      {!compact && (
+      {!compact && showActivity && (
         <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
           <div className="rounded-xl border border-line bg-surface/50 p-3">
             <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">

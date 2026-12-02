@@ -26,16 +26,32 @@ const inputCls =
   "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none transition-all placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10";
 const labelCls = "mb-1.5 block text-sm font-medium text-slate-600";
 
+export type ProductEnquiryCopy = {
+  intro?: string;
+  phonePlaceholder?: string;
+  businessTypePlaceholder?: string;
+  submitLabel?: string;
+  footnote?: string;
+  successHeading?: string;
+  successBody?: string;
+};
+
 export function ProductEnquiryForm({
   productName,
   requestType,
   onSuccess,
+  copy,
 }: {
   /** e.g. "Logistics CRM" or "Academy CRM" — auto-populated, not user-editable. */
   productName: string;
   /** "Request Access" | "Try for Free" | "Book a Demo" — captured so the team knows the intent. */
   requestType: "Request Access" | "Try for Free" | "Book a Demo";
   onSuccess?: () => void;
+  /**
+   * Optional product-specific copy. Omit it for Academy CRM and the products
+   * index so their placeholders, submit label and success copy stay unchanged.
+   */
+  copy?: ProductEnquiryCopy;
 }) {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -91,9 +107,10 @@ export function ProductEnquiryForm({
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-success/10 text-success">
           <CheckCircle2 className="h-7 w-7" />
         </div>
-        <h3 className="mt-4 font-display text-xl font-bold text-ink">Request received</h3>
+        <h3 className="mt-4 font-display text-xl font-bold text-ink">{copy?.successHeading ?? "Request received"}</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Thanks for your interest in {productName}. Our team will review your enquiry and follow up with next steps.
+          {copy?.successBody ??
+            `Thanks for your interest in ${productName}. Our team will review your enquiry and follow up with next steps.`}
         </p>
       </div>
     );
@@ -114,6 +131,7 @@ export function ProductEnquiryForm({
       />
 
       <div className="space-y-4">
+        {copy?.intro ? <p className="text-sm leading-relaxed text-slate-600">{copy.intro}</p> : null}
         <div>
           <label htmlFor="pe-product" className={labelCls}>
             Product Interested In
@@ -165,7 +183,7 @@ export function ProductEnquiryForm({
             <label htmlFor="pe-phone" className={labelCls}>
               Phone Number
             </label>
-            <input id="pe-phone" type="tel" {...register("phone")} placeholder="+91 00000 00000" className={inputCls} />
+            <input id="pe-phone" type="tel" {...register("phone")} placeholder={copy?.phonePlaceholder ?? "+91 00000 00000"} className={inputCls} />
             {errors.phone && <p className="mt-1 text-xs font-medium text-rose-500">{errors.phone.message}</p>}
           </div>
         </div>
@@ -178,7 +196,7 @@ export function ProductEnquiryForm({
             <input
               id="pe-businessType"
               {...register("businessType")}
-              placeholder="e.g. Transport company, Coaching institute"
+              placeholder={copy?.businessTypePlaceholder ?? "e.g. Transport company, Coaching institute"}
               className={inputCls}
             />
             {errors.businessType && (
@@ -233,12 +251,12 @@ export function ProductEnquiryForm({
             </>
           ) : (
             <>
-              {requestType === "Book a Demo" ? "Request Demo" : "Send Request"}
+              {copy?.submitLabel ?? (requestType === "Book a Demo" ? "Request Demo" : "Send Request")}
               <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </>
           )}
         </button>
-        <p className="text-center text-xs text-slate-400">We'll follow up to discuss your enquiry.</p>
+        <p className="text-center text-xs text-slate-400">{copy?.footnote ?? "We'll follow up to discuss your enquiry."}</p>
       </div>
     </form>
   );

@@ -3,18 +3,23 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles, X } from "lucide-react";
-import { ProductEnquiryForm } from "./product-enquiry-form";
+import { ProductEnquiryForm, type ProductEnquiryCopy } from "./product-enquiry-form";
 
 export function ProductEnquiryModal({
   open,
   onClose,
   productName,
   requestType,
+  copy,
+  preserveTitleCase = false,
 }: {
   open: boolean;
   onClose: () => void;
   productName: string;
   requestType: "Request Access" | "Try for Free" | "Book a Demo";
+  copy?: ProductEnquiryCopy;
+  /** Academy and the products index keep the existing uppercase badge. */
+  preserveTitleCase?: boolean;
 }) {
   const focusRef = useRef<HTMLDivElement>(null);
 
@@ -67,12 +72,12 @@ export function ProductEnquiryModal({
             </button>
 
             <div className="mb-3 flex items-center gap-2 px-1">
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand-600/15 bg-white/90 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-700 shadow-soft">
+              <span className={`inline-flex items-center gap-2 rounded-full border border-brand-600/15 bg-white/90 px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] text-brand-700 shadow-soft ${preserveTitleCase ? "" : "uppercase"}`}>
                 <Sparkles className="h-3.5 w-3.5" /> {requestType} — {productName}
               </span>
             </div>
 
-            <ProductEnquiryForm productName={productName} requestType={requestType} onSuccess={() => {}} />
+            <ProductEnquiryForm productName={productName} requestType={requestType} copy={copy} onSuccess={() => {}} />
           </motion.div>
         </motion.div>
       )}
