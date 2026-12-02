@@ -89,7 +89,7 @@ const PARTNERSHIP_OPTIONS = [
 
 const inputCls =
   "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-all placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10";
-const labelCls = "mb-1 block text-[13px] font-medium text-slate-600";
+const labelCls = "sr-only";
 const errorCls = "mt-1 text-xs font-medium text-rose-500";
 const optionalCls = "font-normal text-slate-400";
 
@@ -205,14 +205,14 @@ function HireUsForm() {
           <label htmlFor="wwu-hire-fullName" className={labelCls}>
             Full Name <span className="text-rose-500">*</span>
           </label>
-          <input id="wwu-hire-fullName" {...register("fullName")} placeholder="Your full name" className={inputCls} />
+          <input id="wwu-hire-fullName" {...register("fullName")} placeholder="Full Name *" className={inputCls} />
           {errors.fullName && <p className={errorCls}>{errors.fullName.message}</p>}
         </div>
         <div>
           <label htmlFor="wwu-hire-company" className={labelCls}>
             Business / Company Name <span className={optionalCls}>(optional)</span>
           </label>
-          <input id="wwu-hire-company" {...register("companyName")} placeholder="Your company" className={inputCls} />
+          <input id="wwu-hire-company" {...register("companyName")} placeholder="Business / Company Name (optional)" className={inputCls} />
           {errors.companyName && <p className={errorCls}>{errors.companyName.message}</p>}
         </div>
         <div>
@@ -223,7 +223,7 @@ function HireUsForm() {
             id="wwu-hire-email"
             type="email"
             {...register("workEmail")}
-            placeholder="you@company.com"
+            placeholder="Work Email *"
             className={inputCls}
           />
           {errors.workEmail && <p className={errorCls}>{errors.workEmail.message}</p>}
@@ -236,7 +236,7 @@ function HireUsForm() {
             id="wwu-hire-phone"
             type="tel"
             {...register("phone")}
-            placeholder="+91 00000 00000"
+            placeholder="Phone Number *"
             className={inputCls}
           />
           {errors.phone && <p className={errorCls}>{errors.phone.message}</p>}
@@ -245,7 +245,7 @@ function HireUsForm() {
         <SelectField
           id="wwu-hire-service"
           label="Service Required"
-          placeholder="Select a service"
+          placeholder="Select a service *"
           options={SERVICE_OPTIONS}
           register={register("serviceRequired")}
           error={errors.serviceRequired?.message}
@@ -254,7 +254,7 @@ function HireUsForm() {
         <SelectField
           id="wwu-hire-budget"
           label="Project Budget"
-          placeholder="Select a range"
+          placeholder="Select a budget (optional)"
           options={BUDGET_OPTIONS}
           register={register("projectBudget")}
           error={errors.projectBudget?.message}
@@ -268,7 +268,7 @@ function HireUsForm() {
           <textarea
             id="wwu-hire-details"
             {...register("projectDetails")}
-            placeholder="What are you building, and what does success look like?"
+            placeholder="Project Details * — What are you building, and what does success look like?"
             rows={2}
             className={`${inputCls} resize-none`}
           />
@@ -377,7 +377,7 @@ function PartnershipForm() {
           <label htmlFor="wwu-part-fullName" className={labelCls}>
             Full Name <span className="text-rose-500">*</span>
           </label>
-          <input id="wwu-part-fullName" {...register("fullName")} placeholder="Your full name" className={inputCls} />
+          <input id="wwu-part-fullName" {...register("fullName")} placeholder="Full Name *" className={inputCls} />
           {errors.fullName && <p className={errorCls}>{errors.fullName.message}</p>}
         </div>
         <div>
@@ -387,7 +387,7 @@ function PartnershipForm() {
           <input
             id="wwu-part-org"
             {...register("organization")}
-            placeholder="Your organization"
+            placeholder="Company / Organization *"
             className={inputCls}
           />
           {errors.organization && <p className={errorCls}>{errors.organization.message}</p>}
@@ -400,7 +400,7 @@ function PartnershipForm() {
             id="wwu-part-email"
             type="email"
             {...register("workEmail")}
-            placeholder="you@company.com"
+            placeholder="Work Email *"
             className={inputCls}
           />
           {errors.workEmail && <p className={errorCls}>{errors.workEmail.message}</p>}
@@ -413,7 +413,7 @@ function PartnershipForm() {
             id="wwu-part-phone"
             type="tel"
             {...register("phone")}
-            placeholder="+91 00000 00000"
+            placeholder="Phone Number (optional)"
             className={inputCls}
           />
           {errors.phone && <p className={errorCls}>{errors.phone.message}</p>}
@@ -422,7 +422,7 @@ function PartnershipForm() {
         <SelectField
           id="wwu-part-type"
           label="Partnership Type"
-          placeholder="Select a partnership type"
+          placeholder="Select a partnership type *"
           options={PARTNERSHIP_OPTIONS}
           register={register("partnershipType")}
           error={errors.partnershipType?.message}
@@ -436,7 +436,7 @@ function PartnershipForm() {
             id="wwu-part-url"
             type="url"
             {...register("websiteUrl")}
-            placeholder="https://yourcompany.com"
+            placeholder="Website / LinkedIn URL (optional)"
             className={inputCls}
           />
           {errors.websiteUrl && <p className={errorCls}>{errors.websiteUrl.message}</p>}
@@ -449,7 +449,7 @@ function PartnershipForm() {
           <textarea
             id="wwu-part-proposal"
             {...register("proposal")}
-            placeholder="What kind of collaboration do you have in mind?"
+            placeholder="Partnership Proposal * — What kind of collaboration do you have in mind?"
             rows={2}
             className={`${inputCls} resize-none`}
           />
@@ -577,8 +577,7 @@ export function WorkWithUs() {
 
               <div className="rounded-3xl border border-line bg-white p-5 shadow-soft sm:p-7">
                 <div className="pr-10">
-                  <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-brand-700">Work With Us</p>
-                  <h2 className="mt-1.5 font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+                  <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
                     Let&apos;s Work Together
                   </h2>
                 </div>
