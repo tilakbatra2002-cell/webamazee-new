@@ -173,4 +173,6 @@ export type AnalyticsEvent =
   | "audit_lead_submitted"
   | "audit_cta_clicked"
   | "product_enquiry_opened"
-  | "product_enquiry_submitted";
+  | "product_enquiry_submitted"
+  | "work_with_us_opened"
+  | "work_with_us_submitted";

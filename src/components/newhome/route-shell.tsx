@@ -10,6 +10,7 @@ import { WelcomePopup } from "@/components/layout/welcome-popup";
 import { SeoAuditProvider } from "@/components/seo-audit/seo-audit-provider";
 import { ChatWidgets } from "@/components/chat/chat-widgets";
 import { MobileTabBar } from "@/components/layout/mobile-tabbar";
+import { WorkWithUs } from "@/components/site/work-with-us";
 
 export function RouteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -34,6 +35,7 @@ export function RouteShell({ children }: { children: React.ReactNode }) {
       <WelcomePopup />
       <ChatWidgets />
       <MobileTabBar />
+      <WorkWithUs />
     </>
   );
 }
