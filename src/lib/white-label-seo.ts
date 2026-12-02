@@ -5,63 +5,63 @@ export const WHITE_LABEL_PATH = "/services/white-label-seo";
 export const WHITE_LABEL_URL = "https://www.webamazee.com/services/white-label-seo";
 export const WHITE_LABEL_TITLE = "White Label SEO Services for Agencies | Webamazee";
 export const WHITE_LABEL_DESCRIPTION =
-  "White label SEO services for agencies and consultants. Deliver technical, on-page, local and e-commerce SEO under your brand. Discuss a partnership.";
+  "White label SEO services for agencies and consultants. Outsource technical, on-page, local and e-commerce SEO, then deliver the work under your own brand.";
+export const WHITE_LABEL_SCHEMA_DESCRIPTION =
+  "White label SEO services from Webamazee. Agencies, consultants and marketing companies can outsource agreed SEO execution and deliver the work to their own clients under their own brand. The service does not include a branded reporting portal, automated reports, or guarantees of rankings, traffic or links.";
+
+export const WHITE_LABEL_PRIMARY_CTA = "Get White Label SEO Services";
+export const WHITE_LABEL_SECONDARY_CTA = "Request an SEO Consultation";
 
 export const WHITE_LABEL_KEYWORDS = [
   "White Label SEO Services",
   "White Label SEO",
+  "White Label SEO Company",
   "White Label SEO Agency",
   "White Label SEO for Agencies",
-  "SEO Reseller Services",
-  "White Label SEO Company",
   "Outsource SEO Services",
-  "White Label SEO Partner",
+  "SEO Reseller Services",
 ];
 
 export const WHITE_LABEL_FAQS: { q: string; a: string }[] = [
   {
     q: "What are white label SEO services?",
-    a: "White label SEO services are search delivery carried out for an agency, studio or consultant that keeps the client relationship and presents the work under its own brand. Webamazee can support that execution. This offer does not include a branded client dashboard, a white-label reporting portal or automated reports.",
+    a: "White label SEO services are SEO execution carried out by Webamazee for a company that delivers the work to its own clients under its own brand. Your agency, consultancy or marketing company remains the client-facing business. Webamazee carries out the agreed search work.",
   },
   {
-    q: "Who is white label SEO for?",
-    a: "It is for digital marketing agencies, web design and development agencies, freelance SEO consultants and marketing consultants. A business that wants Webamazee to work directly on its own website can use the same form. That request is treated as a direct engagement, not as white label, unless you ask for a different arrangement.",
+    q: "Who needs white label SEO?",
+    a: "It is for digital marketing agencies, SEO agencies, web development companies, freelance SEO consultants and marketing companies that want to offer SEO under their own brand. If you want Webamazee to work directly on a website you own, use the SEO services page and say that in your enquiry.",
   },
   {
-    q: "How is this different from hiring Webamazee for our own website?",
-    a: "If you own the website, we can discuss SEO for that site with you directly. White label SEO is for a partner that sells or manages search for its own clients and wants the delivery to sit behind its brand. The work can overlap. The client relationship does not.",
+    q: "Which SEO services can I request?",
+    a: "Technical SEO, on-page SEO, keyword research, content optimisation, link building, local SEO, e-commerce SEO and SEO audits. You can request one service or several. Nothing is included until it is confirmed in the scope.",
   },
   {
-    q: "Which SEO services can a partnership include?",
-    a: "Technical SEO, on-page SEO, keyword research, content optimisation, link building, local SEO, e-commerce SEO and SEO audits. A partnership can include one of these or several. Nothing is included until it is confirmed in the scope.",
+    q: "How does white label SEO delivery work?",
+    a: "You tell us the services and sites you need. We confirm the scope, the inputs and how findings will be shared. The agreed work is then carried out. There is no self-serve signup, free trial or instant account.",
   },
   {
-    q: "How does the partnership work?",
-    a: "You tell us about your agency and the support you need. We agree the scope, the inputs and how progress will be shared. Work then follows that agreement. There is no self-serve signup, free trial or instant account.",
+    q: "Can we present the work under our own brand?",
+    a: "Yes. The service is set up so you can deliver the work to your clients under your brand. It does not include a branded client dashboard, a white-label reporting portal, automated reports or a client login.",
   },
   {
-    q: "Will Webamazee contact our clients?",
-    a: "The offer is designed so your agency keeps the client relationship. We do not advertise direct client account management or a client login. If a project needs a different communication arrangement, that has to be agreed explicitly. It is not the default.",
-  },
-  {
-    q: "Do you provide a branded dashboard or white-label reports?",
-    a: "No. We do not currently offer a branded reporting portal, a client dashboard or automated white-label reports. Before work starts, we agree a practical way to share findings and progress that your team can review and present.",
+    q: "Do you contact our clients directly?",
+    a: "The default is that you deliver the work to your own clients. Direct client account management is not part of this service. If a project needs a different communication arrangement, that has to be agreed before work starts.",
   },
   {
     q: "Do you guarantee rankings, traffic or links?",
-    a: "No. Search results depend on the site, competition, implementation and factors outside any provider's control. Link placements are not guaranteed. We will not promise rankings, traffic or revenue.",
+    a: "No. Search results depend on the site, competition, implementation and factors outside any provider's control. We do not guarantee rankings, traffic, revenue or link placements.",
   },
   {
     q: "How does pricing work?",
-    a: "We do not publish prices, packages, discounts or a free trial. Fees are discussed after we understand the services, sites and level of support you need. Sending this form does not create an account or reserve capacity.",
+    a: "We do not publish prices, packages or discounts on this page. Fees are discussed after we understand the services, sites and level of support you need. Sending the form does not reserve capacity or start work.",
   },
   {
-    q: "How is client information handled?",
-    a: "Enquiry details are used to respond and, if you proceed, to carry out the agreed work. This page does not confirm a security certification, a specific hosting setup or a standard NDA. Confidentiality terms can be discussed before client information is shared.",
+    q: "Is the free SEO audit the same as this service?",
+    a: "No. The free SEO audit is an automated homepage health check. This page is for requesting white label SEO services. Use the enquiry form if you want Webamazee to carry out agreed SEO that you can deliver under your brand.",
   },
   {
-    q: "How do we get started?",
-    a: "Use Discuss a Partnership and send the form on this page. That enquiry is separate from the general contact form. Contact Our Team opens the contact page if you would rather write to us that way. The free SEO audit is an automated homepage health check and is not a partnership consultation.",
+    q: "How do I get started?",
+    a: "Choose Get White Label SEO Services or Request an SEO Consultation. Both open the enquiry form on this page. We use the same contact process as other Webamazee service enquiries. This is a request for SEO services, not a free trial.",
   },
 ];
 
@@ -116,104 +116,136 @@ export const whiteLabelOfferings: {
   {
     title: "E-commerce SEO",
     description:
-      "Category and product-page structure, internal linking and store-specific technical issues, scoped against the shop in question.",
+      "Category and product-page structure, internal linking and store-specific technical issues, scoped to the shop in question.",
     href: "/seo-for-ecommerce",
     linkLabel: "SEO for E-Commerce",
   },
   {
     title: "SEO audits",
     description:
-      "A scoped review of technical, on-page and content issues, with prioritised findings. This is separate from the free homepage health check.",
+      "A scoped review of technical, on-page and content issues, with prioritised findings. This is separate from the automated homepage health check.",
     href: "/free-seo-audit",
-    linkLabel: "Free homepage audit",
+    linkLabel: "Homepage SEO check",
   },
 ];
 
 export const whiteLabelAudiences: { title: string; text: string }[] = [
   {
     title: "Digital marketing agencies",
-    text: "You already manage the client relationship and want specialist SEO execution behind your own brand.",
+    text: "You already sell marketing to clients and need SEO execution you can deliver under your own brand.",
   },
   {
-    title: "Web design and development agencies",
-    text: "Clients often ask for search support after a launch. A delivery partner lets you offer that work without hiring a full SEO team first.",
+    title: "SEO agencies",
+    text: "Use additional capacity for technical, content, local or link work when your own team is at its limit.",
+  },
+  {
+    title: "Web development companies",
+    text: "Clients often ask for search after a launch. Offer that work without hiring a full SEO team first.",
   },
   {
     title: "Freelance SEO consultants",
-    text: "Use extra capacity for technical, content, local or link work when a project is larger than one person should cover alone.",
+    text: "Bring in execution support when a project is larger than one person should cover alone.",
   },
   {
-    title: "Marketing consultants",
-    text: "You advise the client and need an execution partner for a defined SEO scope, without giving up the advisory relationship.",
+    title: "Marketing companies",
+    text: "Keep the client relationship and the brand, and outsource the SEO execution you do not want to staff in-house.",
+  },
+];
+
+export const whiteLabelModel: { title: string; text: string }[] = [
+  {
+    title: "You request the SEO",
+    text: "Choose the services, the sites and the outcome you need to deliver to your clients.",
   },
   {
-    title: "Businesses seeking an SEO delivery partner",
-    text: "If you want Webamazee to work on your own website, say that in the form. We treat it as a direct engagement, not as white label, unless you ask for another arrangement.",
+    title: "We carry out the agreed work",
+    text: "Webamazee completes the SEO inside the scope confirmed before work starts.",
+  },
+  {
+    title: "You deliver it under your brand",
+    text: "Your company remains the business your client deals with. You present the work in your own name.",
   },
 ];
 
 export const whiteLabelSteps: { step: string; title: string; description: string }[] = [
   {
     step: "01",
-    title: "Discuss the partnership",
+    title: "Tell us the SEO you need",
     description:
-      "Tell us who you serve, which SEO work you want support with, and how you currently deliver to clients.",
+      "Say which services you want, which sites are involved, and how you plan to present the work.",
   },
   {
     step: "02",
-    title: "Agree the scope",
+    title: "Confirm the scope",
     description:
-      "We confirm the services, the sites or clients involved, and what Webamazee will and will not do. Nothing starts as a self-serve signup.",
+      "We agree what is included, what is not, and the inputs required. Nothing starts from a self-serve signup.",
   },
   {
     step: "03",
     title: "Share the inputs",
     description:
-      "We ask for the access, goals, existing work and constraints needed for that scope. The exact inputs depend on the work.",
+      "We ask for the goals, existing work, constraints and access needed for that scope. The exact inputs depend on the work.",
   },
   {
     step: "04",
-    title: "Carry out the agreed work",
+    title: "We carry out the SEO",
     description:
-      "Technical, on-page, research, content, link, local, e-commerce or audit work proceeds only within the scope you confirmed.",
+      "Technical, on-page, research, content, link, local, e-commerce or audit work stays inside the scope you confirmed.",
   },
   {
     step: "05",
-    title: "Share progress for review",
+    title: "You review the findings",
     description:
-      "We agree how findings and progress will be shared before work starts. This is not a branded portal and not automated reporting.",
+      "We share findings and progress in a format agreed beforehand. This is not a branded portal and not automated reporting.",
   },
   {
     step: "06",
-    title: "Review the engagement",
+    title: "Continue or adjust the scope",
     description:
-      "If client needs change, the scope can be reviewed. Additional sites or services are agreed. They are not assumed.",
+      "Additional sites or services can be added when you need them. They are agreed. They are not assumed.",
   },
+];
+
+export const whiteLabelIncluded = [
+  "The SEO services you select",
+  "A scope confirmed before work starts",
+  "Research and recommendations for the sites in that scope",
+  "Execution of the agreed SEO work",
+  "Findings your team can review and present",
+  "A practical way to share progress, agreed before work starts",
+];
+
+export const whiteLabelLimits = [
+  "A branded client dashboard or reporting portal",
+  "Automated white-label reports",
+  "A client login or direct account management of your clients",
+  "Guaranteed rankings, traffic, revenue or link placements",
+  "Published prices, discounts or a free trial",
 ];
 
 export const whiteLabelBenefits: { title: string; text: string }[] = [
   {
-    title: "Keep the client relationship",
-    text: "You remain the company your client deals with. Webamazee supports the execution behind that relationship.",
+    title: "Offer SEO without hiring every role",
+    text: "Use Webamazee for the search work your current team cannot cover, instead of waiting to staff every discipline.",
   },
   {
-    title: "Offer SEO before every role is hired",
-    text: "Use delivery support while you decide which search skills should stay in-house.",
+    title: "Keep your brand in front of the client",
+    text: "You sell and present the work. Your client does not need a Webamazee login to receive it.",
   },
   {
     title: "Cover more than one discipline",
-    text: "Technical, on-page, content, local, link and store SEO can be discussed together or separately.",
+    text: "Technical, on-page, content, local, link and store SEO can be requested together or one at a time.",
   },
   {
-    title: "Present the work under your brand",
-    text: "The partnership is built so you can deliver in your own name. Your clients are not asked to use a Webamazee portal.",
+    title: "Add capacity when demand changes",
+    text: "More sites or services can be discussed when your client load changes. Capacity is agreed, not assumed.",
   },
   {
-    title: "Add support as demand changes",
-    text: "More sites or services can be discussed when your client load changes. Capacity is agreed, not promised in advance.",
+    title: "Brief one team",
+    text: "Request a narrow task or a broader set of SEO services without finding a different supplier for every part.",
   },
   {
-    title: "Set expectations you can stand behind",
+    title: "Sell a scope you can explain",
     text: "The scope says what is included. Rankings, traffic and link placements are not part of the promise.",
   },
 ];
@@ -221,34 +253,19 @@ export const whiteLabelBenefits: { title: string; text: string }[] = [
 export const whiteLabelReasons: { title: string; text: string }[] = [
   {
     title: "Search is already part of the work",
-    text: "Technical SEO, local SEO, content optimisation, link building and e-commerce search are existing Webamazee services. This partnership uses that work. It does not add an unpublished product.",
+    text: "Technical SEO, local SEO, content optimisation, link building and e-commerce search are existing Webamazee services. White label SEO uses that work. It is not a separate unpublished product.",
   },
   {
-    title: "One conversation for several disciplines",
-    text: "You can brief a narrow task or a broader programme without finding a different supplier for every part of the search work.",
+    title: "One enquiry for several disciplines",
+    text: "You can request a single audit or a broader programme. The list and the fee are confirmed after we understand the work.",
   },
   {
-    title: "The client relationship is not taken over",
-    text: "We do not advertise direct client management, a client login or a dedicated account manager as part of this offer.",
+    title: "Built for client-facing teams",
+    text: "You deliver the work under your brand. Direct client account management and a client login are not part of this service.",
   },
   {
-    title: "The limits are stated up front",
-    text: "No branded dashboard, no automated white-label reports, and no guarantee of rankings, traffic or links.",
-  },
-];
-
-export const whiteLabelEngagement: { title: string; text: string }[] = [
-  {
-    title: "One discipline",
-    text: "Technical SEO, an audit, local SEO, link outreach or another single area, confirmed before work starts.",
-  },
-  {
-    title: "A broader programme",
-    text: "Several services for one site or for more than one client, with the list and the fee discussed after we understand the work.",
-  },
-  {
-    title: "Alongside your team",
-    text: "You can keep strategy and client communication, and ask Webamazee to execute a defined part of the SEO.",
+    title: "The limits are stated before you buy",
+    text: "No branded dashboard, no automated reports, and no guarantee of rankings, traffic or links.",
   },
 ];
 
@@ -289,19 +306,14 @@ export const whiteLabelRelatedLinks: { href: string; label: string; text: string
     text: "Search considerations for online stores.",
   },
   {
-    href: "/services/social-media-marketing",
-    label: "Social Media Marketing",
-    text: "Campaign work outside this SEO partnership.",
-  },
-  {
     href: "/free-seo-audit",
     label: "Free SEO Audit",
-    text: "An automated homepage check, not a consultation.",
+    text: "An automated homepage check, not this service enquiry.",
   },
   {
     href: "/contact",
     label: "Contact",
-    text: "Reach the team without the partnership form.",
+    text: "The general contact page, if you prefer to write there.",
   },
   {
     href: "/services",
@@ -315,61 +327,55 @@ export const whiteLabelServiceOptions = [
   "Not sure yet",
 ];
 
-export const whiteLabelClientCounts = ["1", "2-5", "6-15", "16-30", "More than 30", "It varies"];
-
-const schemaDescription =
-  "White label SEO services for agencies, studios and consultants. Webamazee supports agreed SEO execution while the partner keeps the client relationship and presents the work under its own brand.";
-
 export const whiteLabelSeoService: Service = {
   slug: WHITE_LABEL_SLUG,
   name: "White Label SEO",
   shortName: "White Label SEO",
-  icon: "Handshake",
-  tagline: "SEO delivery behind your brand",
-  shortDesc:
-    "SEO delivery for agencies that keep the client relationship and present the work under their own brand.",
+  icon: "Search",
+  tagline: "Deliver SEO under your brand",
+  shortDesc: "SEO execution you can deliver to your own clients under your brand.",
   metaTitle: "White Label SEO Services for Agencies",
   metaDescription: WHITE_LABEL_DESCRIPTION,
   keyword: "white label SEO services",
   metaKeywords: WHITE_LABEL_KEYWORDS,
   hero: {
-    eyebrow: "White Label SEO",
-    title: "White Label SEO Services for Agencies",
-    highlight: "Deliver SEO under your own brand.",
+    eyebrow: "White Label SEO Services",
+    title: "White Label SEO Services",
+    highlight: "That help you deliver more SEO under your brand.",
     subtitle:
-      "Webamazee supports agencies, studios and consultants with SEO execution while you keep the client relationship and present the work under your own brand.",
+      "Outsource the SEO execution to Webamazee, then deliver the work to your own clients under your brand.",
     trust: [
-      "Your client relationship stays with you",
-      "Scope is agreed before any work starts",
-      "No ranking, traffic or link guarantees",
+      "Built for agencies, consultants and marketing companies",
+      "You present the work under your own brand",
+      "Scope is confirmed before work starts",
     ],
   },
   pains: [
     {
       title: "SEO sold without delivery capacity",
-      desc: "The agency owns the relationship but does not have enough specialist time to do the work.",
+      desc: "The client is waiting, but the team does not have enough specialist time to do the work.",
     },
     {
       title: "Too many disciplines for one hire",
       desc: "Technical, local, content and link work rarely sit with one person.",
     },
     {
-      title: "An unclear handoff",
-      desc: "Without an agreed scope, it is hard to know who is responsible for what.",
+      title: "The work has to carry your brand",
+      desc: "Clients expect the SEO from the company they hired, not from a separate portal.",
     },
     {
-      title: "Promises the work cannot support",
-      desc: "Rankings and traffic cannot be guaranteed, so the delivery boundary has to be clear.",
+      title: "A scope that is still unclear",
+      desc: "Without a confirmed scope, it is hard to explain what the client will receive.",
     },
   ],
   overview: [
-    "White label SEO means a delivery partner carries out agreed search work while the agency, studio or consultant keeps the client relationship and presents the work under its own brand.",
-    "Webamazee can act as that partner for technical, on-page, research, content, link, local, e-commerce and audit work. The partnership is scoped before work starts.",
-    schemaDescription,
+    "White label SEO services let an agency, consultancy or marketing company outsource SEO execution and deliver that work to its own clients under its own brand.",
+    "Webamazee carries out the agreed technical, on-page, research, content, link, local, e-commerce or audit work. The scope is confirmed before work starts.",
+    WHITE_LABEL_SCHEMA_DESCRIPTION,
   ],
   whoNeeds: whiteLabelAudiences.map((item) => item.title),
-  examples: whiteLabelEngagement.map((item) => item.text),
-  whyMattersTitle: "Why agencies use a delivery partner",
+  examples: whiteLabelModel.map((item) => item.text),
+  whyMattersTitle: "Why teams outsource SEO execution",
   whyMatters: whiteLabelBenefits.map((item) => item.text),
   process: whiteLabelSteps.map((item) => ({
     step: item.step,
@@ -382,7 +388,7 @@ export const whiteLabelSeoService: Service = {
     desc: item.description,
   })),
   whyChoose: whiteLabelReasons.map((item) => ({
-    icon: "Handshake",
+    icon: "Search",
     title: item.title,
     desc: item.text,
   })),

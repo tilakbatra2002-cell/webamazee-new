@@ -35,7 +35,7 @@ export function RouteShell({ children }: { children: React.ReactNode }) {
       <WelcomePopup />
       <ChatWidgets />
       <MobileTabBar />
-      <WorkWithUs />
+      {pathname !== "/services/white-label-seo" && <WorkWithUs />}
     </>
   );
 }

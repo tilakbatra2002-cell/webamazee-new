@@ -9,15 +9,13 @@ import {
   WHITE_LABEL_FAQS,
   WHITE_LABEL_KEYWORDS,
   WHITE_LABEL_PATH,
+  WHITE_LABEL_SCHEMA_DESCRIPTION,
   WHITE_LABEL_SLUG,
   WHITE_LABEL_TITLE,
   WHITE_LABEL_URL,
   whiteLabelOfferings,
   whiteLabelSeoService,
 } from "@/lib/white-label-seo";
-
-const schemaDescription =
-  "White label SEO services for agencies, studios and consultants. Webamazee supports agreed SEO execution while the partner keeps the client relationship and presents the work under its own brand. The offer does not include a branded reporting portal, automated white-label reports, or guarantees of rankings, traffic or links.";
 
 export const metadata: Metadata = {
   title: { absolute: WHITE_LABEL_TITLE },
@@ -37,7 +35,7 @@ export const metadata: Metadata = {
         url: site.ogImage,
         width: 1200,
         height: 630,
-        alt: "Webamazee white label SEO services for agencies",
+        alt: "Webamazee white label SEO services",
       },
     ],
   },
@@ -57,8 +55,8 @@ export default function Page() {
       <JsonLd
         data={[
           serviceSchema({
-            name: "White Label SEO Services for Agencies",
-            description: schemaDescription,
+            name: "White Label SEO Services",
+            description: WHITE_LABEL_SCHEMA_DESCRIPTION,
             slug: WHITE_LABEL_SLUG,
             keywords: WHITE_LABEL_KEYWORDS,
             related: related.map((item) => ({ name: item.name, slug: item.slug })),

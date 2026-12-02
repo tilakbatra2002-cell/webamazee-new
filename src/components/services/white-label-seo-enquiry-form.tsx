@@ -3,16 +3,9 @@
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { submitWebsiteForm } from "@/lib/forms/submit-form";
-import { whiteLabelClientCounts, whiteLabelServiceOptions } from "@/lib/white-label-seo";
+import { WHITE_LABEL_PRIMARY_CTA, whiteLabelServiceOptions } from "@/lib/white-label-seo";
 
-type FieldName =
-  | "fullName"
-  | "agencyName"
-  | "workEmail"
-  | "agencyWebsite"
-  | "servicesRequired"
-  | "projectDetails";
-
+type FieldName = "fullName" | "workEmail" | "phone" | "websiteUrl" | "servicesRequired" | "projectDetails";
 type FieldErrors = Partial<Record<FieldName, string>>;
 
 const fieldClass =
@@ -35,7 +28,13 @@ function isWebsite(value: string): boolean {
   }
 }
 
-export function WhiteLabelPartnershipForm() {
+function isPhone(value: string): boolean {
+  if (!value) return true;
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15 && /^[0-9+\-().\s]+$/.test(value);
+}
+
+export function WhiteLabelSeoEnquiryForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -54,28 +53,26 @@ export function WhiteLabelPartnershipForm() {
       .map((item) => String(item).trim())
       .filter((item) => whiteLabelServiceOptions.includes(item));
     const fields = {
-      "Name": value("fullName"),
-      "Agency or business name": value("agencyName"),
+      "Full name": value("fullName"),
+      "Business or agency name": value("businessName"),
       "Work email": value("workEmail"),
-      "Website": value("agencyWebsite"),
-      "Number of clients": value("clientCount"),
-      "Services required": services.join(", "),
+      Phone: value("phone"),
+      "Website URL": value("websiteUrl"),
+      "SEO services required": services.join(", "),
       "Project details": value("projectDetails"),
     };
     const nextErrors: FieldErrors = {};
-    if (fields["Name"].length < 2) nextErrors.fullName = "Please enter your name.";
-    if (fields["Agency or business name"].length < 2) {
-      nextErrors.agencyName = "Please enter your agency or business name.";
-    }
+    if (fields["Full name"].length < 2) nextErrors.fullName = "Please enter your full name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields["Work email"])) {
       nextErrors.workEmail = "Please enter a valid work email.";
     }
-    if (!isWebsite(fields["Website"])) {
-      nextErrors.agencyWebsite = "Please enter a valid website, such as youragency.com.";
+    if (!isPhone(fields.Phone)) nextErrors.phone = "Please enter a valid phone number, or leave it blank.";
+    if (fields["Website URL"] && !isWebsite(fields["Website URL"])) {
+      nextErrors.websiteUrl = "Please enter a valid website, such as yourcompany.com, or leave it blank.";
     }
-    if (!services.length) nextErrors.servicesRequired = "Please select at least one service.";
-    if (fields["Project details"].length < 20) {
-      nextErrors.projectDetails = "Please add a short brief of at least a sentence.";
+    if (!services.length) nextErrors.servicesRequired = "Please select at least one SEO service.";
+    if (fields["Project details"].length < 10) {
+      nextErrors.projectDetails = "Please describe the SEO work you need.";
     }
 
     setErrors(nextErrors);
@@ -94,7 +91,7 @@ export function WhiteLabelPartnershipForm() {
     submittingRef.current = true;
     setStatus("submitting");
     try {
-      await submitWebsiteForm("White Label SEO Partnership", fields, value("websiteConfirm"));
+      await submitWebsiteForm("White Label SEO Services", fields, value("websiteConfirm"));
       form.reset();
       setStatus("success");
       window.setTimeout(() => statusRef.current?.focus(), 0);
@@ -116,7 +113,7 @@ export function WhiteLabelPartnershipForm() {
         role="status"
         className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-[15px] leading-relaxed text-emerald-900 outline-none"
       >
-        Thank you. Your partnership enquiry has been sent. We will use it to discuss scope. It does not create an account or start a free trial.
+        Thank you. Your enquiry has been sent. We will use it to discuss the SEO services you need. It does not create an account or start work.
       </p>
     );
   }
@@ -133,104 +130,106 @@ export function WhiteLabelPartnershipForm() {
       />
       <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="wl-name" className={labelClass}>
-            Name <span className="text-[#0f6dff]">*</span>
+          <label htmlFor="wls-name" className={labelClass}>
+            Full Name <span className="text-[#0f6dff]">*</span>
           </label>
           <input
-            id="wl-name"
+            id="wls-name"
             name="fullName"
             autoComplete="name"
             maxLength={200}
-            placeholder="Your name"
+            placeholder="Your full name"
             aria-invalid={errors.fullName ? true : undefined}
-            aria-describedby={errors.fullName ? "wl-name-error" : undefined}
+            aria-describedby={errors.fullName ? "wls-name-error" : undefined}
             className={`${fieldClass} h-12`}
           />
           {errors.fullName && (
-            <p id="wl-name-error" className="mt-1.5 text-[12px] text-rose-700">
+            <p id="wls-name-error" className="mt-1.5 text-[12px] text-rose-700">
               {errors.fullName}
             </p>
           )}
         </div>
         <div>
-          <label htmlFor="wl-agency" className={labelClass}>
-            Agency or business name <span className="text-[#0f6dff]">*</span>
+          <label htmlFor="wls-business" className={labelClass}>
+            Business/Agency Name <span className="font-normal text-slate-500">(optional)</span>
           </label>
           <input
-            id="wl-agency"
-            name="agencyName"
+            id="wls-business"
+            name="businessName"
             autoComplete="organization"
             maxLength={200}
-            placeholder="Agency or business name"
-            aria-invalid={errors.agencyName ? true : undefined}
-            aria-describedby={errors.agencyName ? "wl-agency-error" : undefined}
+            placeholder="Business or agency name"
             className={`${fieldClass} h-12`}
           />
-          {errors.agencyName && (
-            <p id="wl-agency-error" className="mt-1.5 text-[12px] text-rose-700">
-              {errors.agencyName}
-            </p>
-          )}
         </div>
         <div>
-          <label htmlFor="wl-email" className={labelClass}>
-            Work email <span className="text-[#0f6dff]">*</span>
+          <label htmlFor="wls-email" className={labelClass}>
+            Work Email <span className="text-[#0f6dff]">*</span>
           </label>
           <input
-            id="wl-email"
+            id="wls-email"
             name="workEmail"
             type="email"
             autoComplete="email"
             maxLength={254}
-            placeholder="you@agency.com"
+            placeholder="you@company.com"
             aria-invalid={errors.workEmail ? true : undefined}
-            aria-describedby={errors.workEmail ? "wl-email-error" : undefined}
+            aria-describedby={errors.workEmail ? "wls-email-error" : undefined}
             className={`${fieldClass} h-12`}
           />
           {errors.workEmail && (
-            <p id="wl-email-error" className="mt-1.5 text-[12px] text-rose-700">
+            <p id="wls-email-error" className="mt-1.5 text-[12px] text-rose-700">
               {errors.workEmail}
             </p>
           )}
         </div>
         <div>
-          <label htmlFor="wl-website" className={labelClass}>
-            Website <span className="text-[#0f6dff]">*</span>
+          <label htmlFor="wls-phone" className={labelClass}>
+            Phone <span className="font-normal text-slate-500">(optional)</span>
           </label>
           <input
-            id="wl-website"
-            name="agencyWebsite"
-            type="url"
-            inputMode="url"
-            autoComplete="url"
-            maxLength={300}
-            placeholder="https://youragency.com"
-            aria-invalid={errors.agencyWebsite ? true : undefined}
-            aria-describedby={errors.agencyWebsite ? "wl-website-error" : undefined}
+            id="wls-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            maxLength={30}
+            placeholder="Your phone number"
+            aria-invalid={errors.phone ? true : undefined}
+            aria-describedby={errors.phone ? "wls-phone-error" : undefined}
             className={`${fieldClass} h-12`}
           />
-          {errors.agencyWebsite && (
-            <p id="wl-website-error" className="mt-1.5 text-[12px] text-rose-700">
-              {errors.agencyWebsite}
+          {errors.phone && (
+            <p id="wls-phone-error" className="mt-1.5 text-[12px] text-rose-700">
+              {errors.phone}
             </p>
           )}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="wl-clients" className={labelClass}>
-            Number of clients <span className="font-normal text-slate-500">(optional)</span>
+          <label htmlFor="wls-website" className={labelClass}>
+            Website URL <span className="font-normal text-slate-500">(optional)</span>
           </label>
-          <select id="wl-clients" name="clientCount" defaultValue="" className={`${fieldClass} h-12`}>
-            <option value="">Select if useful</option>
-            {whiteLabelClientCounts.map((count) => (
-              <option key={count} value={count}>
-                {count}
-              </option>
-            ))}
-          </select>
+          <input
+            id="wls-website"
+            name="websiteUrl"
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            maxLength={300}
+            placeholder="https://yourcompany.com"
+            aria-invalid={errors.websiteUrl ? true : undefined}
+            aria-describedby={errors.websiteUrl ? "wls-website-error" : undefined}
+            className={`${fieldClass} h-12`}
+          />
+          {errors.websiteUrl && (
+            <p id="wls-website-error" className="mt-1.5 text-[12px] text-rose-700">
+              {errors.websiteUrl}
+            </p>
+          )}
         </div>
-        <fieldset className="sm:col-span-2" aria-describedby={errors.servicesRequired ? "wl-services-error" : undefined}>
+        <fieldset className="sm:col-span-2" aria-describedby={errors.servicesRequired ? "wls-services-error" : undefined}>
           <legend className={labelClass}>
-            Services required <span className="text-[#0f6dff]">*</span>
+            SEO Services Required <span className="text-[#0f6dff]">*</span>
           </legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {whiteLabelServiceOptions.map((service) => (
@@ -249,27 +248,27 @@ export function WhiteLabelPartnershipForm() {
             ))}
           </div>
           {errors.servicesRequired && (
-            <p id="wl-services-error" className="mt-1.5 text-[12px] text-rose-700">
+            <p id="wls-services-error" className="mt-1.5 text-[12px] text-rose-700">
               {errors.servicesRequired}
             </p>
           )}
         </fieldset>
         <div className="sm:col-span-2">
-          <label htmlFor="wl-details" className={labelClass}>
-            Project details <span className="text-[#0f6dff]">*</span>
+          <label htmlFor="wls-details" className={labelClass}>
+            Project Details <span className="text-[#0f6dff]">*</span>
           </label>
           <textarea
-            id="wl-details"
+            id="wls-details"
             name="projectDetails"
             rows={5}
             maxLength={5000}
-            placeholder="The clients or sites involved, the SEO support you need, and how you want to present the work."
+            placeholder="The sites involved, the SEO services you need, and how you want to present the work."
             aria-invalid={errors.projectDetails ? true : undefined}
-            aria-describedby={errors.projectDetails ? "wl-details-error" : undefined}
+            aria-describedby={errors.projectDetails ? "wls-details-error" : undefined}
             className={`${fieldClass} resize-y py-3 leading-relaxed`}
           />
           {errors.projectDetails && (
-            <p id="wl-details-error" className="mt-1.5 text-[12px] text-rose-700">
+            <p id="wls-details-error" className="mt-1.5 text-[12px] text-rose-700">
               {errors.projectDetails}
             </p>
           )}
@@ -288,7 +287,7 @@ export function WhiteLabelPartnershipForm() {
             </>
           ) : (
             <>
-              Discuss a Partnership
+              {WHITE_LABEL_PRIMARY_CTA}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </>
           )}
