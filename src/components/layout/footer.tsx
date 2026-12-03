@@ -13,16 +13,12 @@ import {
   ArrowRight,
   Check,
   Loader2,
+  MapPin,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { serviceLinks, productLinks } from "@/lib/nav";
 import { submitWebsiteForm } from "@/lib/forms/submit-form";
 
-/**
- * Footer shows a curated set of services, not the full catalogue: 18 links in
- * two sub-columns made the footer read as a wall of text. Everything else is
- * one click away behind the "all services" links.
- */
 const featuredHrefs = [
   "/services/website-development",
   "/services/website-redesign",
@@ -36,7 +32,7 @@ const featuredHrefs = [
 const serviceLabelOverrides: Record<string, string> = {
   "/services/website-development": "Website Development",
   "/services/website-redesign": "Website Redesign",
-  "/services/ecommerce-development": "E-Commerce",
+  "/services/ecommerce-development": "E-Commerce Development",
   "/services/seo-services": "SEO Services",
   "/services/white-label-seo": "White Label SEO",
 };
@@ -113,41 +109,6 @@ const socials = [
   },
 ];
 
-/**
- * Footer headings: no letter-spacing anywhere (overrides the global
- * `h1..h6 { letter-spacing: -0.02em }` base rule).
- */
-const headingClass =
-  "font-display text-[13px] font-bold leading-none text-[#0b1528] [letter-spacing:normal]";
-
-const groupLabelClass =
-  "font-display text-[11.5px] font-semibold leading-none text-slate-500 [letter-spacing:normal]";
-
-const linkClass =
-  "inline-block rounded-sm text-[13px] leading-[1.5] text-slate-600 transition-colors duration-150 hover:text-[#0f6dff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f9ff]";
-
-const listClass = "mt-3 space-y-2";
-
-function LinkList({
-  items,
-  className = listClass,
-}: {
-  items: { label: string; href: string }[];
-  className?: string;
-}) {
-  return (
-    <ul className={className}>
-      {items.map((item) => (
-        <li key={`${item.href}-${item.label}`}>
-          <Link href={item.href} className={linkClass}>
-            {item.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function Footer() {
   const [subscribed, setSubscribed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -180,14 +141,18 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t-2 border-[#0f6dff] bg-[#f5f9ff] text-[#0b1528]">
-      <div className="mx-auto w-full max-w-[1320px] px-4 pb-7 pt-10 sm:px-6 sm:pt-11 lg:px-8">
-        {/* Main columns: brand · services · quick links · contact */}
-        <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-12 lg:gap-x-8 xl:gap-x-10">
-          {/* Tablet column A — dissolves into the 12-col grid on desktop */}
-          <div className="space-y-10 lg:contents lg:space-y-0">
-          {/* Company info */}
-          <div className="lg:col-span-3 lg:col-start-1">
+    <footer className="relative border-t border-[#d8e5f5] bg-gradient-to-b from-[#f8fbff] via-[#f1f6fd] to-[#eaf2fb] text-[#0b1528]">
+      {/* Top subtle brand glow hairline */}
+      <div
+        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#0f6dff] to-transparent opacity-80"
+        aria-hidden="true"
+      />
+
+      <div className="mx-auto w-full max-w-[1320px] px-4 pb-8 pt-12 sm:px-6 sm:pt-14 lg:px-8">
+        {/* Main 12-column grid */}
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+          {/* Brand & company info */}
+          <div className="space-y-4 md:col-span-2 lg:col-span-4">
             <Link
               href="/"
               aria-label="Webamazee home"
@@ -196,202 +161,256 @@ export function Footer() {
               <Logo className="[&_img]:h-8 sm:[&_img]:h-9" />
             </Link>
 
-            <p className="mt-3 max-w-[280px] text-[13px] leading-[1.6] text-slate-600">
-              AI-assisted digital marketing, web development and SEO for
-              businesses in India and worldwide.
+            <p className="max-w-[340px] text-[13.5px] leading-[1.65] text-slate-600">
+              AI-assisted digital marketing, website development, SEO and custom software solutions for growth-minded businesses in India and worldwide.
             </p>
 
-            <ul className="mt-4 flex flex-wrap items-center gap-1.5">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.ariaLabel}
-                    title={s.label}
-                    className="grid h-8 w-8 place-items-center rounded-md border border-[#dbe6f4] bg-white text-slate-500 transition-colors duration-150 hover:border-[#0f6dff] hover:text-[#0f6dff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f9ff]"
-                  >
-                    <s.icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-slate-500">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#0f6dff]" aria-hidden="true" />
+              Mohali, Punjab (Tricity) · Worldwide Delivery
+            </p>
+
+            {/* Live status badge */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[12px] font-semibold text-emerald-800">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Available for new projects
+            </div>
+
+            {/* Social icons */}
+            <div className="pt-1">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-slate-400">
+                Connect with us
+              </p>
+              <ul className="mt-2.5 flex flex-wrap items-center gap-2">
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.ariaLabel}
+                      title={s.label}
+                      className="grid h-9 w-9 place-items-center rounded-lg border border-[#dbe6f4] bg-white text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0f6dff] hover:bg-[#0f6dff] hover:text-white hover:shadow-md hover:shadow-[#0f6dff]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f9ff]"
+                    >
+                      <s.icon className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Services */}
-          <div className="lg:col-span-2 lg:col-start-4">
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <h3 className={headingClass}>Services</h3>
+          <div className="lg:col-span-2">
+            <div className="flex items-center justify-between border-b border-[#dce7f5] pb-2.5">
+              <h3 className="font-display text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#0b1528]">
+                Services
+              </h3>
               <Link
                 href="/services"
-                className="text-[11.5px] font-medium text-[#0f6dff] transition-colors hover:text-[#0b57d0]"
+                className="text-[11.5px] font-semibold text-[#0f6dff] transition-colors hover:text-[#0b57d0]"
               >
                 View all
               </Link>
             </div>
 
-            <LinkList items={featuredServices} />
+            <ul className="mt-3.5 space-y-2.5">
+              {featuredServices.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 transition-all duration-150 hover:translate-x-1 hover:text-[#0f6dff]"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-slate-300 transition-colors group-hover:bg-[#0f6dff]" />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
             <Link
               href="/services"
-              className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#0f6dff] transition-colors hover:text-[#0b57d0]"
+              className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-bold text-[#0f6dff] transition-colors hover:text-[#0b57d0]"
             >
               All {serviceLinks.length} services
               <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Products — its own column, directly beside Services */}
-          <div className="lg:col-span-2 lg:col-start-6">
-            <h3 className={headingClass}>Products</h3>
-            <LinkList items={products} />
-            <Link
-              href="/products"
-              className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#0f6dff] transition-colors hover:text-[#0b57d0]"
-            >
-              All products
-              <ArrowRight className="h-3 w-3" aria-hidden="true" />
-            </Link>
-          </div>
-
-          </div>
-
-          {/* Tablet column B — dissolves into the 12-col grid on desktop */}
-          <div className="space-y-10 lg:contents lg:space-y-0">
-          {/* Quick links */}
-          <div className="lg:col-span-3 lg:col-start-8">
-            <h3 className={headingClass}>Quick links</h3>
-            <div className="mt-3 grid grid-cols-2 gap-x-5">
-              <ul className="space-y-2">
-                {company.slice(0, 4).map((item) => (
+          {/* Products & Company */}
+          <div className="grid grid-cols-2 gap-x-5 lg:col-span-3">
+            {/* Products */}
+            <div>
+              <div className="border-b border-[#dce7f5] pb-2.5">
+                <h3 className="font-display text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#0b1528]">
+                  Products
+                </h3>
+              </div>
+              <ul className="mt-3.5 space-y-2.5">
+                {products.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={linkClass}>
-                      {item.label}
+                    <Link
+                      href={item.href}
+                      className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 transition-all duration-150 hover:translate-x-1 hover:text-[#0f6dff]"
+                    >
+                      <span className="h-1 w-1 rounded-full bg-slate-300 transition-colors group-hover:bg-[#0f6dff]" />
+                      <span>{item.label}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-              <ul className="space-y-2">
-                {company.slice(4).map((item) => (
+              <Link
+                href="/products"
+                className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-bold text-[#0f6dff] transition-colors hover:text-[#0b57d0]"
+              >
+                All products
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              </Link>
+            </div>
+
+            {/* Company */}
+            <div>
+              <div className="border-b border-[#dce7f5] pb-2.5">
+                <h3 className="font-display text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#0b1528]">
+                  Company
+                </h3>
+              </div>
+              <ul className="mt-3.5 space-y-2.5">
+                {company.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={linkClass}>
-                      {item.label}
+                    <Link
+                      href={item.href}
+                      className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 transition-all duration-150 hover:translate-x-1 hover:text-[#0f6dff]"
+                    >
+                      <span className="h-1 w-1 rounded-full bg-slate-300 transition-colors group-hover:bg-[#0f6dff]" />
+                      <span>{item.label}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-
           </div>
 
-          {/* Contact */}
-          <div className="lg:col-span-2 lg:col-start-11">
-            <h3 className={headingClass}>Get in touch</h3>
-
-            <p className="mt-3 text-[13px] leading-[1.6] text-slate-600">
-              Tell us what you want to grow and we will map the shortest
-              practical route.
+          {/* Contact & Newsletter Box */}
+          <div className="rounded-2xl border border-[#dbe6f4] bg-white/90 p-5 shadow-[0_12px_32px_-16px_rgba(15,109,255,0.08)] backdrop-blur-sm lg:col-span-3">
+            <h3 className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-[#0b1528]">
+              Get in Touch
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-[1.6] text-slate-600">
+              Tell us what you want to build or rank, and we will chart the shortest route.
             </p>
 
-            <ul className="mt-3 space-y-1">
+            <ul className="mt-3.5 space-y-2 text-[13px]">
               <li>
-                <a href="tel:+918360532487" className={linkClass}>
-                  <span className="inline-flex items-center gap-2 text-slate-700">
-                    <Phone
-                      className="h-3.5 w-3.5 shrink-0 text-[#0f6dff]"
-                      aria-hidden="true"
-                    />
-                    +91 83605 32487
+                <a
+                  href="tel:+918360532487"
+                  className="group inline-flex items-center gap-2.5 font-semibold text-slate-700 transition-colors hover:text-[#0f6dff]"
+                >
+                  <span className="grid h-7 w-7 place-items-center rounded-md bg-[#eef4ff] text-[#0f6dff] transition-colors group-hover:bg-[#0f6dff] group-hover:text-white">
+                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
+                  +91 83605 32487
                 </a>
               </li>
               <li>
-                <a href="mailto:info@webamazee.com" className={linkClass}>
-                  <span className="inline-flex items-center gap-2 text-slate-700">
-                    <Mail
-                      className="h-3.5 w-3.5 shrink-0 text-[#0f6dff]"
-                      aria-hidden="true"
-                    />
-                    info@webamazee.com
+                <a
+                  href="mailto:info@webamazee.com"
+                  className="group inline-flex items-center gap-2.5 font-medium text-slate-700 transition-colors hover:text-[#0f6dff]"
+                >
+                  <span className="grid h-7 w-7 place-items-center rounded-md bg-[#eef4ff] text-[#0f6dff] transition-colors group-hover:bg-[#0f6dff] group-hover:text-white">
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
+                  info@webamazee.com
                 </a>
               </li>
             </ul>
 
-            <Link
-              href="/contact"
-              className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-[#0f6dff] px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#0b57d0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f9ff]"
-            >
-              Start a conversation
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <div className="mt-4">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-xl bg-[#0f6dff] px-4 py-2 font-display text-[13px] font-bold text-white shadow-sm transition-all duration-150 hover:bg-[#0b57d0] hover:shadow-md hover:shadow-[#0f6dff]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff]"
+              >
+                Start a conversation
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
 
-            <form onSubmit={onSubscribe} className="mt-4 max-w-[280px]">
-              <label
-                htmlFor="footer-newsletter-email"
-                className={`${groupLabelClass} block`}
-              >
-                Monthly insights
-              </label>
-              <input
-                name="websiteConfirm"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                className="absolute -left-[9999px] h-px w-px opacity-0"
-              />
-              <div className="mt-2 flex items-center gap-1.5">
-                <input
-                  id="footer-newsletter-email"
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="Your email"
-                  onChange={() => {
-                    if (subscribed) setSubscribed(false);
-                    if (subscribeError) setSubscribeError("");
-                  }}
-                  className="h-8 w-full min-w-0 rounded-md border border-[#dbe6f4] bg-white px-2.5 text-[12.5px] text-[#0b1528] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0f6dff]"
-                />
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  aria-label="Subscribe to Webamazee insights"
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-[#dbe6f4] bg-white text-[#0f6dff] transition-colors duration-150 hover:border-[#0f6dff] hover:bg-[#0f6dff] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f9ff] disabled:cursor-not-allowed disabled:opacity-70"
-                >
-                  {submitting ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                  ) : subscribed ? (
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-              <p
-                role={subscribeError ? "alert" : undefined}
-                className={`mt-1.5 text-[11px] leading-snug ${
-                  subscribeError ? "text-rose-600" : "text-slate-500"
-                }`}
-              >
-                {subscribeError ||
-                  (subscribed ? "Subscribed. Thank you." : "No spam, unsubscribe anytime.")}
+            {/* Newsletter */}
+            <div className="mt-4 border-t border-[#e8eff8] pt-3.5">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-slate-500">
+                Monthly Insights
               </p>
-            </form>
-          </div>
+              <p className="mt-0.5 text-[12px] text-slate-500">
+                Actionable SEO and web tips once a month.
+              </p>
+
+              <form onSubmit={onSubscribe} className="mt-2.5">
+                <input
+                  name="websiteConfirm"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-px w-px opacity-0"
+                />
+                <div className="relative flex items-center">
+                  <input
+                    id="footer-newsletter-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="Your work email"
+                    onChange={() => {
+                      if (subscribed) setSubscribed(false);
+                      if (subscribeError) setSubscribeError("");
+                    }}
+                    className="h-9 w-full rounded-xl border border-[#dbe6f4] bg-white pl-3 pr-10 text-[12.5px] text-[#0b1528] outline-none transition-all placeholder:text-slate-400 focus:border-[#0f6dff] focus:ring-2 focus:ring-[#0f6dff]/15"
+                  />
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    aria-label="Subscribe to Webamazee insights"
+                    className="absolute right-1 grid h-7 w-7 place-items-center rounded-lg bg-[#0f6dff] text-white transition-colors duration-150 hover:bg-[#0b57d0] disabled:cursor-not-allowed disabled:opacity-70"
+                  >
+                    {submitting ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                    ) : subscribed ? (
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+                <p
+                  role={subscribeError ? "alert" : undefined}
+                  className={`mt-1.5 text-[11px] leading-snug ${
+                    subscribeError ? "text-rose-600" : "text-slate-500"
+                  }`}
+                >
+                  {subscribeError ||
+                    (subscribed ? "Subscribed. Thank you." : "No spam, unsubscribe anytime.")}
+                </p>
+              </form>
+            </div>
           </div>
         </div>
 
-        {/* Industries + service locations */}
-        <div className="mt-8 space-y-3 border-t border-[#e2eaf5] pt-6">
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-4">
-            <h3 className={`${headingClass} w-[88px] shrink-0`}>Industries</h3>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        {/* Industries & Locations */}
+        <div className="mt-10 space-y-4 border-t border-[#dce7f5] pt-7">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-slate-700 sm:w-24 sm:shrink-0">
+              Industries
+            </span>
+            <ul className="flex flex-wrap items-center gap-1.5">
               {industries.map((industry) => (
                 <li key={industry.href}>
-                  <Link href={industry.href} className={linkClass}>
+                  <Link
+                    href={industry.href}
+                    className="inline-block rounded-lg border border-[#dbe6f4] bg-white/80 px-2.5 py-1 text-[12px] font-medium text-slate-600 transition-all hover:border-[#0f6dff] hover:bg-white hover:text-[#0f6dff] hover:shadow-sm"
+                  >
                     {industry.label}
                   </Link>
                 </li>
@@ -399,20 +418,25 @@ export function Footer() {
               <li>
                 <Link
                   href="/industries"
-                  className="inline-block text-[13px] font-medium leading-[1.5] text-[#0f6dff] transition-colors hover:text-[#0b57d0]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-transparent px-2.5 py-1 text-[12px] font-bold text-[#0f6dff] transition-colors hover:text-[#0b57d0]"
                 >
-                  All industries
+                  All industries <ArrowRight className="h-3 w-3" aria-hidden="true" />
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-4">
-            <h3 className={`${headingClass} w-[88px] shrink-0`}>Locations</h3>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <span className="font-display text-[12px] font-bold uppercase tracking-[0.08em] text-slate-700 sm:w-24 sm:shrink-0">
+              Locations
+            </span>
+            <ul className="flex flex-wrap items-center gap-1.5">
               {locations.map((location) => (
                 <li key={location.href}>
-                  <Link href={location.href} className={linkClass}>
+                  <Link
+                    href={location.href}
+                    className="inline-block rounded-lg border border-[#dbe6f4] bg-white/80 px-2.5 py-1 text-[12px] font-medium text-slate-600 transition-all hover:border-[#0f6dff] hover:bg-white hover:text-[#0f6dff] hover:shadow-sm"
+                  >
                     {location.label}
                   </Link>
                 </li>
@@ -422,17 +446,17 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-5 flex flex-col gap-2.5 border-t border-[#e2eaf5] pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-[#dce7f5] pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[12.5px] text-slate-500">
-            © {new Date().getFullYear()} Webamazee. All rights reserved.
+            © {new Date().getFullYear()} Webamazee. All rights reserved. AI-assisted digital marketing, SEO and web solutions.
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {legal.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-sm text-[12.5px] text-slate-600 transition-colors hover:text-[#0f6dff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f9ff]"
+                className="text-[12.5px] font-medium text-slate-600 transition-colors hover:text-[#0f6dff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff]"
               >
                 {item.label}
               </Link>
@@ -441,9 +465,9 @@ export function Footer() {
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               aria-label="Back to top"
-              className="inline-flex h-7 items-center gap-1.5 rounded-md border border-[#dbe6f4] bg-white px-1.5 text-[11.5px] font-semibold text-slate-600 transition-colors duration-150 hover:border-[#0f6dff] hover:text-[#0f6dff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f9ff]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#dbe6f4] bg-white px-2.5 text-[12px] font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0f6dff] hover:text-[#0f6dff] hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6dff]"
             >
-              <ArrowUp className="h-3 w-3" aria-hidden="true" />
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
               Top
             </button>
           </div>
