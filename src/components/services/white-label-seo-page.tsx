@@ -104,7 +104,7 @@ export function WhiteLabelSeoPage() {
               </ul>
             </div>
 
-            <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_24px_50px_-32px_rgba(11,21,40,0.45)] sm:p-6">
+            <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_24px_50px_-32px_rgba(11,21,40,0.45)] sm:p-6 lg:sticky lg:top-28 lg:self-start">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0f6dff]">Services you can request</p>
               <p className="mt-1 font-display text-lg font-bold tracking-tight">SEO execution for your clients</p>
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -161,8 +161,8 @@ export function WhiteLabelSeoPage() {
 
         <section id="who-needs-white-label-seo" className={`${sectionMuted} scroll-mt-28`}>
           <div className={container}>
-            <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-              <div>
+            <div className="grid items-start gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+              <div className="lg:sticky lg:top-28 lg:self-start">
                 <p className={eyebrow}>Who it is for</p>
                 <h2 className={`${heading} mt-2`}>Who Needs White Label SEO?</h2>
                 <p className={`${lead} mt-4`}>
@@ -307,7 +307,7 @@ export function WhiteLabelSeoPage() {
 
         <section id="why-webamazee" className={`${sectionWhite} scroll-mt-28`}>
           <div className={container}>
-            <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+            <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
               <div>
                 <p className={eyebrow}>Why Webamazee</p>
                 <h2 className={`${heading} mt-2`}>Why Choose Webamazee?</h2>
@@ -320,7 +320,7 @@ export function WhiteLabelSeoPage() {
                   ))}
                 </div>
               </div>
-              <aside className="h-fit rounded-2xl border border-slate-200 bg-[#f7f9fc] p-5 sm:p-6">
+              <aside className="h-fit rounded-2xl border border-slate-200 bg-[#f7f9fc] p-5 sm:p-6 lg:sticky lg:top-28 lg:self-start">
                 <h3 className="font-display text-lg font-bold">What to look for in a white label SEO company</h3>
                 <p className="mt-4 text-[14.5px] leading-relaxed text-slate-600">
                   If you are comparing a white label SEO company, look at the scope and the limits, not a ranking promise. Webamazee sells the SEO execution. This page does not publish client counts, certifications or results.
@@ -370,8 +370,8 @@ export function WhiteLabelSeoPage() {
         </section>
 
         <section id="faq" className={`${sectionWhite} scroll-mt-28`}>
-          <div className={`${container} grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16`}>
-            <div>
+          <div className={`${container} grid items-start gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16`}>
+            <div className="lg:sticky lg:top-28 lg:self-start">
               <p className={eyebrow}>FAQ</p>
               <h2 className={`${heading} mt-2`}>Frequently Asked Questions</h2>
               <p className={`${lead} mt-4`}>

@@ -21,6 +21,7 @@ const FOOTER_SERVICES = [
     href: "/services/landing-page-development",
   },
   { label: "SEO Services", href: "/services/seo-services" },
+  { label: "White Label SEO", href: "/services/white-label-seo" },
   { label: "Local SEO", href: "/services/local-seo" },
   { label: "AI SEO", href: "/services/ai-seo" },
   { label: "Technical SEO", href: "/services/technical-seo" },

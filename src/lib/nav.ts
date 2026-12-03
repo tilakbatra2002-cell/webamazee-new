@@ -15,12 +15,18 @@ export const mainNav: NavLink[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const serviceLinks: { label: string; href: string; short: string }[] =
-  services.map((s) => ({
+export const serviceLinks: { label: string; href: string; short: string }[] = [
+  ...services.map((s) => ({
     label: s.name,
     href: `/services/${s.slug}`,
     short: s.shortName,
-  }));
+  })),
+  {
+    label: "White Label SEO Services",
+    href: "/services/white-label-seo",
+    short: "White Label SEO",
+  },
+];
 
 export const productLinks: { label: string; href: string; short: string }[] =
   products.map((p) => ({

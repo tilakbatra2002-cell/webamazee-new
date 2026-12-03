@@ -27,18 +27,28 @@ const featuredHrefs = [
   "/services/website-development",
   "/services/website-redesign",
   "/services/ecommerce-development",
-  "/services/seo",
+  "/services/seo-services",
   "/services/local-seo",
   "/services/ai-seo",
-  "/services/social-media-management",
+  "/services/white-label-seo",
 ];
 
+const serviceLabelOverrides: Record<string, string> = {
+  "/services/website-development": "Website Development",
+  "/services/website-redesign": "Website Redesign",
+  "/services/ecommerce-development": "E-Commerce",
+  "/services/seo-services": "SEO Services",
+  "/services/white-label-seo": "White Label SEO",
+};
+
 const featuredServices = featuredHrefs
-  .map((href) => serviceLinks.find((s) => s.href === href))
-  .filter((s): s is { label: string; href: string; short: string } =>
-    Boolean(s)
-  )
-  .map((s) => ({ label: s.short, href: s.href }));
+  .map((href) => {
+    const override = serviceLabelOverrides[href];
+    if (override) return { label: override, href };
+    const match = serviceLinks.find((s) => s.href === href);
+    return match ? { label: match.short, href: match.href } : null;
+  })
+  .filter((s): s is { label: string; href: string } => Boolean(s));
 
 const company = [
   { label: "About", href: "/about" },
