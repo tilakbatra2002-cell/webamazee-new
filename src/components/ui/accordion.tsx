@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -53,23 +53,28 @@ export function Accordion({
                 <Plus className="h-4 w-4" />
               </motion.span>
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <p className="px-6 pb-5 text-[15px] leading-relaxed text-slate-500">
-                    {f.a}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/*
+              Panels stay mounted (collapsed to height 0) instead of unmounting,
+              so every answer is present in the server-rendered HTML rather than
+              only appearing after hydration. `initial={false}` keeps the first
+              paint identical to the previous behaviour: no entrance animation.
+            */}
+            <motion.div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              initial={false}
+              animate={{
+                height: isOpen ? "auto" : 0,
+                opacity: isOpen ? 1 : 0,
+              }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <p className="px-6 pb-5 text-[15px] leading-relaxed text-slate-500">
+                {f.a}
+              </p>
+            </motion.div>
           </div>
         );
       })}

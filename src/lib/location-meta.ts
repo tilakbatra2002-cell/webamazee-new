@@ -152,19 +152,18 @@ export const locationMetaOverrides: Record<string, LocationMetaOverride> = {
     // This map is applied last in the location pipeline, so the approved
     // description and keyword set for the page live here.
     metaDescription:
-      "Looking for an SEO company in Zirakpur? Webamazee helps local businesses earn qualified traffic with local SEO, technical SEO and content. Free SEO audit.",
+      "Looking for an SEO company in Zirakpur? Webamazee offers local, technical and content SEO with a clear scope, measurable reporting and a free SEO audit.",
     keywords: [
       "SEO company in Zirakpur",
-      "best SEO company in Zirakpur",
       "SEO services in Zirakpur",
       "SEO agency in Zirakpur",
-      "best SEO services in Zirakpur",
       "local SEO services in Zirakpur",
+      "technical SEO services Zirakpur",
+      "SEO audit in Zirakpur",
       "SEO experts in Zirakpur",
-      "digital marketing company in Zirakpur",
       "SEO services Zirakpur",
       "local SEO agency Zirakpur",
-      "technical SEO Zirakpur",
+      "digital marketing company in Zirakpur",
       "Zirakpur",
       "India",
     ],
