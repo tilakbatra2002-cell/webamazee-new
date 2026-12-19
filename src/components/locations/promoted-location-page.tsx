@@ -24,6 +24,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/mohali-preview/reveal";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { SeoAuditRequestForm } from "@/components/locations/seo-audit-request-form";
 import { locationSchema } from "@/lib/location-seo";
 import { commercialLocationSchema } from "@/lib/commercial-location-seo";
 import { testimonials, GOOGLE_REVIEWS_URL } from "@/lib/testimonials";
@@ -591,7 +592,7 @@ export function PromotedLocationPage({ page }: { page: AnyLocationPage }) {
               {page.servicesIncluded.map((service, i) => (
                 <Reveal key={service.slug + service.name} delay={i * 0.03}>
                   <Link
-                    href={`/services/${service.slug}`}
+                    href={service.href ?? `/services/${service.slug}`}
                     className="group flex h-full flex-col bg-white p-5 transition hover:bg-brand-50/50"
                   >
                     <Layers className="h-4 w-4 text-brand-600/70" />
@@ -1150,6 +1151,52 @@ export function PromotedLocationPage({ page }: { page: AnyLocationPage }) {
               <div>
                 <Accordion items={page.faqs} defaultOpen={0} idPrefix={`loc-${page.slug}`} />
               </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ------------------------------------------------ AUDIT REQUEST FORM */}
+      {page.showLeadForm && (
+        <section className="border-t border-slate-200 bg-[#f7f9fc] py-14 sm:py-16">
+          <div className={SHELL}>
+            <div className="grid gap-9 lg:grid-cols-[.72fr_1.28fr] lg:gap-14">
+              <Reveal>
+                <div>
+                  <span className={EYEBROW}>Free SEO audit</span>
+                  <h2 className={`mt-3 ${H2}`}>Start with a free SEO audit</h2>
+                  <p className="mt-5 max-w-[46ch] text-[14.5px] leading-[1.78] text-slate-600">
+                    Tell us what you sell and where you want to be found. We will review
+                    your website, your local presence and your competitors, then outline
+                    what we would prioritise and why — before any scope is agreed.
+                  </p>
+                  <div className="mt-6 space-y-2.5 text-[13.5px] text-slate-600">
+                    <p>
+                      Prefer WhatsApp?{" "}
+                      <a
+                        href="https://wa.me/918360532487?text=Hi%20Webamazee%2C%20I%20would%20like%20a%20free%20SEO%20audit%20for%20my%20business."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-brand-700 hover:underline"
+                      >
+                        Chat with us on WhatsApp
+                      </a>
+                    </p>
+                    <p>
+                      Or call{" "}
+                      <a
+                        href="tel:+918360532487"
+                        className="font-semibold text-brand-700 hover:underline"
+                      >
+                        +91 83605 32487
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+              <Reveal delay={90}>
+                <SeoAuditRequestForm />
+              </Reveal>
             </div>
           </div>
         </section>

@@ -72,7 +72,12 @@ export type LocationPage = {
   /** Core service explanation — what the customer actually receives. */
   coreService?: string[];
   whyNeeds: { title: string; desc: string }[];
-  servicesIncluded: { name: string; slug: string; desc: string; benefit?: string }[];
+  /**
+   * Service cards. `slug` resolves to `/services/<slug>` unless an explicit
+   * `href` is provided (used when the right destination is a page outside
+   * `/services`, e.g. the free SEO audit tool).
+   */
+  servicesIncluded: { name: string; slug: string; desc: string; benefit?: string; href?: string }[];
   whyChoose: { title: string; desc: string }[];
   process: { step: string; title: string; desc: string }[];
   relevantServices: { name: string; slug: string }[];
@@ -98,8 +103,12 @@ export type LocationPage = {
    * Only enable where the real, published reviews support the claims made.
    */
   showReviews?: boolean;
+  /** Render the inline free SEO-audit request form near the end of the page. */
+  showLeadForm?: boolean;
   /** Page-specific Open Graph / social image (falls back to the site default). */
   ogImage?: string;
+  /** Page-specific Open Graph / Twitter title (falls back to the SEO title). */
+  ogTitle?: string;
   /**
    * A single genuine, verified project used as proof high on the page.
    * Every field must come from existing repository data.
@@ -981,7 +990,7 @@ const zirakpurSeoProcess = [
   {
     step: "06",
     title: "Monitoring & Continuous Optimization",
-    desc: "Regular review of Search Console data, rankings, page performance and enquiries, with the plan adjusted as the data, the algorithm and your business priorities change.",
+    desc: "Regular review of Search Console data, rankings, page performance and enquiries — because SEO is an ongoing programme, not a one-off fix. The plan is adjusted as the data, the algorithm and your business priorities change.",
   },
 ];
 
@@ -994,15 +1003,16 @@ const zirakpurSeoProcess = [
  */
 const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
   "seo-services-zirakpur": {
-    metaTitle: "SEO Company in Zirakpur",
+    metaTitle: "SEO Company in Zirakpur | Local & Technical SEO",
+    ogTitle: "SEO Company in Zirakpur & Tricity | Webamazee",
     metaDescription:
-      "Looking for an SEO company in Zirakpur? Webamazee helps local businesses earn qualified traffic with local SEO, technical SEO and content. Free SEO audit.",
-    h1: "SEO Company in Zirakpur",
+      "Looking for an SEO company in Zirakpur? Webamazee offers local, technical and content SEO with a clear scope, measurable reporting and a free SEO audit.",
+    h1: "SEO Company in Zirakpur — Built Around Enquiries, Not Just Rankings",
     heroText:
-      "Webamazee provides SEO services for businesses targeting Zirakpur and the Tricity — local SEO, technical SEO, on-page optimisation, content and authority building, aimed at qualified organic traffic, visibility and enquiries.",
+      "Webamazee is an SEO company in Zirakpur helping businesses become easier to find on Google — through sound technical health, content that matches how people search, and local visibility across the Tricity. We work remotely with businesses in Zirakpur and beyond.",
     heroCtas: [
       { label: "Get a Free SEO Audit", href: "/free-seo-audit" },
-      { label: "Talk to an SEO Specialist", href: "/contact" },
+      { label: "Talk to Our Team", href: "/contact" },
     ],
     // The shared proof band shows unsubstantiated "40+ clients / 50+ websites"
     // figures. On this page it is replaced by evidence we can actually point to:
@@ -1030,27 +1040,26 @@ const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
     },
     keywords: [
       "SEO company in Zirakpur",
-      "best SEO company in Zirakpur",
       "SEO services in Zirakpur",
       "SEO agency in Zirakpur",
-      "best SEO services in Zirakpur",
       "local SEO services in Zirakpur",
+      "technical SEO services Zirakpur",
+      "SEO audit in Zirakpur",
       "SEO experts in Zirakpur",
-      "digital marketing company in Zirakpur",
       "SEO services Zirakpur",
       "local SEO agency Zirakpur",
-      "technical SEO Zirakpur",
+      "digital marketing company in Zirakpur",
       "Zirakpur",
       "India",
     ],
     sectionTitles: {
-      intro: "SEO services in Zirakpur, explained",
+      intro: "If you're comparing SEO companies in Zirakpur, start here",
       coreService: "What SEO in Zirakpur actually involves",
-      whyNeeds: "Why SEO matters for businesses in Zirakpur",
-      servicesIncluded: "What's included with SEO in Zirakpur",
-      whyChoose: "What makes Webamazee different",
+      whyNeeds: "Common SEO challenges businesses in Zirakpur face",
+      servicesIncluded: "Our SEO services in Zirakpur",
+      whyChoose: "Why choose Webamazee as your SEO company in Zirakpur",
       process: "Our SEO process",
-      outcomes: "What results can SEO help with?",
+      outcomes: "What SEO can help you achieve",
       industries: "SEO strategies for different Zirakpur businesses",
     },
     intro: [
@@ -1065,31 +1074,67 @@ const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
       "Implementation is where most of the value sits. We can make the changes directly on your website, or work alongside your developer or existing agency with written, prioritised recommendations. Either way the reporting covers the work completed, the queries and pages that moved, and the enquiries those pages produced.",
     ],
     whyNeeds: [
-      { title: "Search happens first", desc: "Customers compare clinics, restaurants, builders and consultants on their phones long before they call or travel." },
-      { title: "A connected Tricity market", desc: "People move constantly between Zirakpur, Chandigarh, Mohali and Panchkula, so relevance has to hold along the whole route." },
-      { title: "Paid traffic stops with spend", desc: "Organic visibility keeps working after a campaign budget ends; ads stop the moment the budget does." },
-      { title: "Local proof influences choice", desc: "Accurate details, reviews and clear service information shape the decision wherever the searcher happens to be." },
+      { title: "Pages that don't appear for relevant searches", desc: "Key service pages missing from the queries customers actually use, so competitors capture that demand instead." },
+      { title: "Technical issues quietly holding the site back", desc: "Crawlability, indexation, speed and duplication problems cap how far even good content can go." },
+      { title: "Structure that works against you", desc: "Flat internal linking leaves important pages buried — for search engines and for visitors alike." },
+      { title: "Content without local relevance", desc: "Pages that never describe how and where you actually serve can't compete for local searches." },
+      { title: "A website that still isn't found", desc: "Having a website is not the same as being visible. If you don't appear for the right searches, the site isn't doing its job." },
+      { title: "Visitors who don't become enquiries", desc: "Traffic arrives but leaves without calling or messaging — the offer, the proof or the next step isn't clear enough." },
     ],
     servicesIncluded: [
-      { name: "Local SEO", slug: "local-seo", desc: "Google Business Profile accuracy, service-area relevance and location pages for Zirakpur searches.", benefit: "Stronger local relevance" },
-      { name: "Technical SEO", slug: "technical-seo", desc: "Crawlability, indexation, canonicals, sitemaps, redirects and Core Web Vitals.", benefit: "A site search engines can trust" },
-      { name: "On-Page SEO", slug: "seo-services", desc: "Titles, headings, internal links and page structure aligned to real search intent.", benefit: "Clearer relevance signals" },
-      { name: "Content Optimization", slug: "ai-content-optimization", desc: "Existing pages rewritten around the questions customers actually ask.", benefit: "Content that earns its place" },
-      { name: "AI SEO", slug: "ai-seo", desc: "AI-assisted research and optimisation for classic search and AI answer engines.", benefit: "Coverage of modern discovery" },
-      { name: "Competitor Analysis", slug: "competitor-analysis", desc: "What is working for the businesses you actually compete against in the Tricity.", benefit: "Evidence, not guesswork" },
+      { name: "Technical SEO", slug: "technical-seo", desc: "Crawlability, indexation, canonicals, sitemaps, redirects and Core Web Vitals — the foundation everything else stands on.", benefit: "A site search engines can trust" },
+      { name: "On-Page SEO", slug: "seo-services", desc: "Titles, headings, internal links and page structure mapped to the way people actually search.", benefit: "Clearer relevance signals" },
+      { name: "Local SEO", slug: "local-seo", desc: "Google Business Profile accuracy, service-area content and consistent business details across the Tricity.", benefit: "Stronger local relevance" },
+      { name: "SEO Content Strategy", slug: "ai-content-optimization", desc: "Service and question pages planned around what customers ask before they contact you.", benefit: "Content that earns its place" },
+      { name: "Keyword Research", slug: "competitor-analysis", desc: "Service, question and comparison searches mapped to pages that can realistically earn them.", benefit: "Evidence, not guesswork" },
+      { name: "Website SEO Audit", slug: "seo-audit", href: "/free-seo-audit", desc: "A prioritised list of what is limiting visibility today — technical, on-page and local — agreed as the baseline.", benefit: "A clear starting point" },
       { name: "Link Building", slug: "link-building", desc: "Relevant links, mentions and citations approached through relevance, not volume.", benefit: "Authority that compounds" },
-      { name: "Google Ranking Growth", slug: "google-ranking-growth", desc: "A data-led programme for improving positions on the pages that matter commercially.", benefit: "Measurable search progress" },
+      { name: "AI Search Optimisation", slug: "ai-seo", desc: "Clear answers, consistent business details and structured data for classic search and AI answer engines.", benefit: "Coverage of modern discovery" },
     ],
     whyChoose: [
-      { title: "AI-assisted, human-led", desc: "AI speeds up research, pattern-spotting and content analysis. People own the strategy, the accuracy and the final call." },
-      { title: "SEO and development in one team", desc: "Technical fixes can be implemented on the site rather than handed back as a document that never ships." },
-      { title: "Local and technical, planned together", desc: "Local SEO without a crawlable site underperforms; technical SEO without commercial intent attracts traffic that never converts." },
-      { title: "Reporting tied to enquiries", desc: "Reports cover work completed, the queries and pages that moved, and the enquiries those pages produced." },
-      { title: "Strategy built on business goals", desc: "Priorities come from what actually makes money for your business, not from a generic SEO checklist." },
-      { title: "Global delivery, local focus", desc: "We work with businesses across markets through structured remote collaboration, while the SEO plan stays specific to Zirakpur." },
+      { title: "A clear project scope", desc: "You know what is being done, by when, and against what starting point — agreed before the work begins." },
+      { title: "Practical, prioritised recommendations", desc: "Work is ordered by likely impact on enquiries, not by what is easiest to sell or fastest to tick off." },
+      { title: "Technical and content, planned together", desc: "Crawlable foundations and useful content in one plan — and where fixes need development, we can implement them directly." },
+      { title: "Transparent reporting", desc: "Monthly reporting against an agreed baseline: work completed, queries and pages that moved, and the enquiries they produced." },
+      { title: "Communication that keeps work moving", desc: "Defined milestones, written updates and scheduled reviews, so progress does not stall between meetings." },
+      { title: "Remote collaboration, done properly", desc: "Structured online delivery keeps the plan specific to Zirakpur without requiring a local office or frequent travel." },
     ],
     process: zirakpurSeoProcess,
     deepDives: [
+      {
+        heading: "What the first months usually look like",
+        eyebrow: "Realistic timeline",
+        intro: [
+          "A typical sequence for a single-location business with a working website — a pattern, not a promise of dates or positions. Competition, the condition of the site and how quickly changes are approved all affect timing.",
+          "For competitive local terms, meaningful movement commonly takes several months. Anyone giving a fixed date for a specific position is guessing.",
+        ],
+        groups: [
+          {
+            title: "Month 1",
+            points: [
+              "Audit, tracking set-up and an agreed baseline.",
+              "Priority fixes identified and started.",
+            ],
+          },
+          {
+            title: "Months 2–3",
+            points: [
+              "Technical and on-page fixes on the pages that matter.",
+              "First new or rewritten service pages published.",
+              "Early signals show up as impressions and wider query coverage.",
+            ],
+          },
+          {
+            title: "Months 4–6",
+            points: [
+              "Authority work begins to compound.",
+              "Enquiry impact reviewed against the baseline.",
+              "What moves is doubled down on; what does not is dropped.",
+            ],
+          },
+        ],
+        note: "Timelines vary with competition and starting condition. We report against your own baseline rather than promising a position by a date.",
+      },
       {
         heading: "Local SEO for Zirakpur",
         eyebrow: "Local search",
@@ -1215,7 +1260,7 @@ const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
         ],
       },
       {
-        heading: "Why choose Webamazee for SEO in Zirakpur?",
+        heading: "How to choose an SEO company in Zirakpur",
         eyebrow: "Making the decision",
         intro: [
           "Choosing an SEO company or SEO agency in Zirakpur is mostly a question of trust and fit, and most businesses will be weighing up two or three options. These are the questions worth putting to any agency you are considering — including us.",
@@ -1333,16 +1378,15 @@ const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
         { title: "Reporting cadence", desc: "How often we review, how deep the reporting goes, and whether SEO is connected to wider marketing activity." },
       ],
       note: "No price list is published here because a generic one would be misleading. If you are comparing affordable SEO services in Zirakpur, compare the scope behind each quote rather than only the monthly fee — a cheap retainer that cannot cover technical, content and local work rarely moves the metrics that matter. A free audit and a short conversation are enough to give a realistic range for your site.",
-      ctaLabel: "Get a Free SEO Audit",
-      ctaHref: "/free-seo-audit",
-      secondaryLabel: "Talk to an SEO Specialist",
-      secondaryHref: "/contact",
+      ctaLabel: "Request an SEO Proposal",
+      ctaHref: "/contact",
+      secondaryLabel: "Get a Free SEO Audit",
+      secondaryHref: "/free-seo-audit",
     },
     contentNotes: [
       { heading: "Competing across the Tricity", body: "A Zirakpur business usually needs local relevance and regional reach at the same time. We help you present your service area and offer clearly, without repeating place names across every paragraph just to signal location." },
       { heading: "Areas, not a single pin", body: "Zirakpur is not one uniform market. Searches connected with VIP Road, Dhakoli, Baltana, the Patiala Road side, Airport Road and the Chandigarh–Ambala Highway corridor tend to carry different intent — passing-through traffic behaves differently from residents searching from a neighbourhood. Content that reflects those patterns honestly is more useful than a page that repeats the town name." },
       { heading: "Built for mobile-first discovery", body: "Local searches are usually made on a phone, often on the move or on an unreliable connection. Page weight, image handling and tap targets matter for the ranking as much as they do for the person waiting for the page to load." },
-      { heading: "Seasonality is real here", body: "Property launches, education admissions, wedding and travel seasons all shift what people search for in this region. Publishing ahead of a season tends to help more than publishing during it." },
       { heading: "Search-ready without doorway copy", body: "Local visibility is supported by useful service information, factual service areas and genuine internal links — not by thin location pages built only to match a search term." },
     ],
     faqs: [
@@ -1351,44 +1395,44 @@ const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
         a: "It improves how visible a business is in organic search for the terms its customers actually use. In practice that means auditing the website, researching search intent, fixing technical and on-page issues, building or improving service and location content, strengthening local signals such as Google Business Profile, earning relevant authority, and reporting on what changed.",
       },
       {
-        q: "How much does SEO cost in Zirakpur?",
+        q: "How much do SEO services in Zirakpur cost?",
         a: "It depends on competition, the condition of your website, how much content is needed, which markets you target and whether we implement changes directly. We scope the work after an audit and then quote against a written scope, rather than publishing a price that would not reflect your situation.",
       },
       {
         q: "How long does SEO take to show results?",
-        a: "Technical fixes can be implemented within weeks and sometimes move things quickly. Broader visibility usually takes months, because search engines need time to crawl changes, evaluate content and compare it with competitors. We agree a baseline at the start so progress can be judged against your own starting point.",
+        a: "Technical fixes can be implemented within weeks and sometimes move things quickly. Broader visibility usually takes months, because search engines need time to crawl changes, evaluate content and compare it with competitors. We agree a baseline at the start so progress can be judged against your own starting point — and we do not give fixed dates for specific positions.",
       },
       {
-        q: "Do you guarantee a number one ranking on Google?",
-        a: "No, and no ethical agency can. Rankings depend on your competitors, your website, your existing authority and Google's own systems, none of which are fully controllable. We commit to a clear scope, priority-led work and honest reporting instead.",
+        q: "Can Webamazee guarantee first-page rankings?",
+        a: "No. Rankings depend on your competitors, the condition of your website, the authority it already has and Google's own systems, none of which anyone can fully control. We commit to a clear scope, priority-led work and honest reporting instead — not to positions or timelines.",
       },
       {
-        q: "Do you provide local SEO in Zirakpur?",
+        q: "Does Webamazee provide local SEO services?",
         a: "Yes. Local work covers Google Business Profile accuracy, categories, service-area relevance, consistent name, address and phone details, location pages that genuinely describe where you serve, and a review process that stays within platform rules.",
       },
       {
+        q: "Can Webamazee work with businesses remotely?",
+        a: "Yes. Most collaboration happens online — scheduled calls, written updates and defined milestones — so progress does not depend on in-person meetings. We work with businesses in Zirakpur, across India and in international markets.",
+      },
+      {
+        q: "What is included in an SEO audit?",
+        a: "You can start with the free SEO audit tool on this site, which checks technical, on-page, performance, mobile and structured-data signals and returns a prioritised list of issues. Prefer a human review? Ask us for a manual audit that also covers competitors, search intent and local presence — that review becomes the baseline we report against.",
+      },
+      {
+        q: "Does my business need technical SEO?",
+        a: "If search engines struggle to crawl, index or understand your site, yes — technical issues quietly limit everything else you do. Most small and mid-sized sites have at least a few: slow pages, duplicate URLs, missing or stale sitemaps. We check this first, so you only pay for the technical work your site actually needs.",
+      },
+      {
+        q: "How can I get started with Webamazee?",
+        a: "Request a free SEO audit from this page or call us. We review your website, your local presence and your competitors, then outline what we would prioritise and why. If the scope fits, you get a written proposal before any work starts.",
+      },
+      {
         q: "Can you help with my Google Business Profile?",
-        a: "Yes. We review and complete the profile, align categories and services with what you actually offer, clean up inconsistent listings and advise on how to request and respond to reviews. We do not promise a specific position in the map pack.",
-      },
-      {
-        q: "Do you provide technical SEO?",
-        a: "Yes. Technical work covers crawlability, indexation, robots.txt and sitemaps, canonicalisation, redirects, duplicate content, internal linking, structured data, Core Web Vitals and mobile usability. Where fixes need development work, Webamazee can implement them directly.",
-      },
-      {
-        q: "Can you work with businesses outside Zirakpur?",
-        a: "Yes. Webamazee is a global digital growth company and works with businesses in other Indian cities and international markets through structured remote collaboration. The Zirakpur page describes how we approach this market specifically.",
-      },
-      {
-        q: "What industries do you provide SEO for?",
-        a: "Common ones include real estate, restaurants and cafes, hotels, healthcare and clinics, gyms, salons, education and coaching, professional services, e-commerce, travel and tourism, local trades and B2B or SaaS companies. The strategy changes by industry because the search intent behind each one is different.",
+        a: "Yes. We review and complete the profile, align categories and services with what you actually offer, clean up inconsistent listings and advise on how to request and respond to reviews. We work within Google's rules: a profile needs a real business that meets Google's eligibility guidelines, and we never use virtual offices or fake addresses. We do not promise a specific position in the map pack.",
       },
       {
         q: "Do you provide monthly SEO services?",
         a: "Yes. Most engagements are ongoing monthly retainers, because search visibility needs continuous work and review. Project-based audits and one-off technical clean-ups are also possible where that is the better fit.",
-      },
-      {
-        q: "Can you audit my existing website?",
-        a: "Yes. You can start with the free SEO audit tool on this site, which checks technical, on-page, performance, mobile and structured-data signals, or ask us for a manual review that includes competitors and search intent.",
       },
       {
         q: "Do I need a new website before starting SEO?",
@@ -1397,6 +1441,10 @@ const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
       {
         q: "How do I choose an SEO company in Zirakpur?",
         a: "There is no single best SEO company in Zirakpur for every business — the right choice depends on your industry, goals and starting point. When comparing options, ask what will be done each month, who will do it, how progress is reported and against what baseline, and whether the methods used are ones they would defend to Google. Be cautious of guaranteed rankings, fixed timelines, vague reporting or very cheap packages built on tactics that cannot be explained.",
+      },
+      {
+        q: "What industries do you provide SEO for?",
+        a: "Common ones include real estate, restaurants and cafes, hotels, healthcare and clinics, gyms, salons, education and coaching, professional services, e-commerce, travel and tourism, local trades and B2B or SaaS companies. The strategy changes by industry because the search intent behind each one is different.",
       },
     ],
     blogLinks: [
@@ -1413,7 +1461,6 @@ const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
       { label: "SEO services in Panchkula", href: "/seo-services-panchkula" },
       { label: "Web design in Zirakpur", href: "/web-designing-company-zirakpur" },
       { label: "Digital marketing company in Zirakpur", href: "/digital-marketing-company-zirakpur" },
-      { label: "All services in Zirakpur", href: "/services-in-zirakpur" },
     ],
     portfolioLinks: [
       { label: "Shine Gold Tours India redesign", href: "/work/shine-gold-tours-india", description: "A travel website redesign planned around discovery, content structure and enquiries." },
@@ -1429,23 +1476,19 @@ const prioritySeoDetails: Record<string, Partial<LocationPage>> = {
       { label: "Contact", href: "/contact" },
     ],
     relevantServices: [
-      { name: "SEO Services", slug: "seo-services" },
-      { name: "Local SEO", slug: "local-seo" },
-      { name: "Technical SEO", slug: "technical-seo" },
-      { name: "AI SEO", slug: "ai-seo" },
-      { name: "AI Content Optimization", slug: "ai-content-optimization" },
       { name: "Google Ranking Growth", slug: "google-ranking-growth" },
-      { name: "Competitor Analysis", slug: "competitor-analysis" },
-      { name: "Link Building", slug: "link-building" },
       { name: "Website Development", slug: "website-development" },
+      { name: "Website Redesign", slug: "website-redesign" },
     ],
-    ctaTitle: "Ready to Grow Your Business Online?",
+    ctaTitle: "Ready to Improve Your Website's Search Visibility?",
     ctaSubtitle:
-      "Tell us how customers currently find you. We will review your website, your local presence and your competitors, then outline what we would prioritise and why.",
+      "Tell us what you sell and where you want to be found. We will review your website, your local presence and your competitors, then outline what we would prioritise — or call +91 83605 32487 to talk it through.",
     ctaLabel: "Get a Free SEO Audit",
     ctaHref: "/free-seo-audit",
-    ctaSecondaryLabel: "Talk to an SEO Specialist",
-    ctaSecondaryHref: "/contact",
+    ctaSecondaryLabel: "Chat on WhatsApp",
+    ctaSecondaryHref:
+      "https://wa.me/918360532487?text=Hi%20Webamazee%2C%20I%20would%20like%20to%20discuss%20SEO%20for%20my%20business%20in%20Zirakpur.",
+    showLeadForm: true,
   },
 };
 
